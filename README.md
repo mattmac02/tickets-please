@@ -1,6 +1,6 @@
 # Tickets, Please
 
-BUILD R24. A fully 2D, side view, pixel art night train game. You are the
+BUILD R25. A fully 2D, side view, pixel art night train game. You are the
 conductor of one small train crossing the valley at night: punch tickets,
 pour tea, serve dinner, dim the sleeper lamps, mind the curves in fog,
 snow, aurora and rain, keep the timetable you chose, and spend the
@@ -11,7 +11,7 @@ Play it on GitHub Pages, open `index.html` in a browser, or take the
 offline copy in `dist/` (index, audio bundle, README, licence and
 sources, zip ready for itch.io, plays from a file on disk). No build
 step, no external requests. Desktop only, no touch controls. Progress
-saves in your browser; R1 to R23 saves load and migrate in place as
+saves in your browser; R1 to R24 saves load and migrate in place as
 conductor one, starting on the Cozy timetable.
 
 ## How a night runs
@@ -50,7 +50,7 @@ Fair champion rematch, the Fogmere lantern parade, the Starfall
 comet return, Willa dancing the lead moth at Mothlight, and your
 named chair at the Hearthcombe hearth supper. The same guests ride
 a year on, with new flavour and new priced choices, and the station
-dressing carries a Second Year ribbon. Returning passengers greet
+notice board names the second year event. Returning passengers greet
 you with where their story went over the year, all 24 named faces,
 and the journal gains a year page: the year standing, the variants,
 the returning arcs met and the house summary. A night seed still
@@ -74,6 +74,30 @@ saves load unchanged, gaining the plain cottage.
 
 Store page copy and capsule composition notes are drafted in
 `docs/STORE.md`, in-game art only, nothing uploaded.
+
+## One sign per station, BUILD R25
+
+R24 fixed the first minute prompts. The first station scene still
+shouted: the Bramblewick name sign sat under bunting flags and jam
+jars, a red BRAMBLE FAIR TONIGHT banner clipped behind the arrival
+toast, the word of mouth board and its event poster stacked beside
+it, a VALLEY NIGHT plate rode the engine roofline and the
+stationmaster plate crowded the platform end. R25 is the station
+sign declutter, all five stations, night one and veteran. One
+station name sign, readable, with bunting, lanterns and event props
+kept out of its frame. The red banner is gone; tonight town event
+is named once on the one platform notice board, word of mouth notes
+and brass stars over the event line, and again in the timetable
+ticket and the G prompt. On a first night the board waits with the
+quiet HUD until the first arrival. The train name rides the two
+line plate every car already carries, engine included, so the
+stationmaster plate has the platform end to itself, and the water
+crane plate hangs small under its arm. The arrival toast sits in
+the clear sky between the timetable and the purse when it fits, and
+at largest text the forecast holds standard size on a wider ticket
+so the stub ends above the sign. No function deleted, title and
+first minute prompts untouched, save codes stay TP14, R1 to R24
+saves load unchanged.
 
 ## First minute clarity, BUILD R24
 
@@ -450,7 +474,7 @@ slot with validation and confirmed overwrite, the largest text
 heading crop fixed, Odette's request, and a final balance and
 content audit with Night Mail and summer full nights replayed.
 
-R24 is the first minute clarity round above. R23 is the one quiet title screen round above. R22 is the trailer, language and final polish round above. R21 is the second year and conductor house round above. R20 is the milestone consolidation and full audit round above.
+R25 is the station sign declutter round above. R24 is the first minute clarity round above. R23 is the one quiet title screen round above. R22 is the trailer, language and final polish round above. R21 is the second year and conductor house round above. R20 is the milestone consolidation and full audit round above.
 R19 is the town perks, train name and livery, and weekly challenge round above. R18 is the stationmasters, wardrobe and night recap round:
 five named townsfolk with reputation gated favours, cosmetic coat
 and cap colours, and a copyable, printable journal export, with the

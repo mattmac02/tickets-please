@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets, Please, BUILD R24, a cozy 2D night train</title>
+<title>Tickets, Please, BUILD R25, a cozy 2D night train</title>
 <meta name="description" content="Tickets, Please is a fully 2D pixel cutaway night train game. Punch tickets, pour tea, mind the weather front, keep the timetable you chose, and bring everybody home by morning.">
 <meta name="theme-color" content="#141a33">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tickets, Please, BUILD R24">
+<meta property="og:title" content="Tickets, Please, BUILD R25">
 <meta property="og:description" content="One small night train, five stations, everybody home by morning. Cozy, Brisk or Night Mail timetables, a weather front moving across the valley, and tea for the carriage.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Tickets, Please, BUILD R24">
+<meta name="twitter:title" content="Tickets, Please, BUILD R25">
 <meta name="twitter:description" content="A fully 2D pixel cutaway night train. Punch tickets, pour tea, mind the front, keep your timetable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141a33'/%3E%3Crect x='3' y='12' width='22' height='10' fill='%23a06a34'/%3E%3Crect x='6' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='13' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='20' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Ccircle cx='9' cy='24' r='3' fill='%23c9973f'/%3E%3Ccircle cx='21' cy='24' r='3' fill='%23c9973f'/%3E%3Crect x='25' y='8' width='3' height='6' fill='%23f3e3bd'/%3E%3C/svg%3E">
 <style>
@@ -631,6 +631,21 @@
   body.text-largest #prompt{bottom:82px;}
   body.text-largest #toast{left:auto; right:16px; max-width:min(420px,34vw);
     transform:rotate(-1deg);}
+  /* R25: at largest text the forecast wall covered the station
+     sign. The route, sub line and clock keep largest type; the
+     forecast and route strip hold standard size on a wider ticket,
+     so the whole stub ends above the sign at both desktop sizes. */
+  body.text-largest #timetable{width:min(620px,58vw); max-width:min(620px,58vw); padding:6px 58px 6px 12px;}
+  body.text-largest #forecast{max-width:none; font-size:11.5px; line-height:1.25;}
+  body.text-largest #routestrip{font-size:11px; flex-wrap:wrap; row-gap:2px;}
+  body.text-largest #toast{padding:5px 14px;}
+  body.text-largest #toast .big{font-size:19px;}
+  body.text-largest #toast .small{font-size:12px;}
+  @media (max-height:700px){
+    body.text-largest #timetable{padding:5px 58px 5px 12px;}
+    body.text-largest #timetable .route{font-size:19px;}
+    body.text-largest #timetable .sub{font-size:13px;}
+  }
   /* BUILD R14 seed and save code box, journal page, paper and brass */
   #seedbox{margin-bottom:11px; border:2px solid #a97f3d; border-radius:6px;
     background:linear-gradient(170deg,#fff6da,#ecd9a6); padding:9px 13px 10px;}
@@ -745,7 +760,7 @@
   <div id="caption" role="status" aria-live="polite"></div>
   <div id="toast" role="status" aria-live="polite"><div class="big"></div><div class="small"></div></div>
 
-  <div class="hud" id="buildstamp">BUILD R24</div>
+  <div class="hud" id="buildstamp">BUILD R25</div>
   <div class="hud" id="hint"></div>
 
   <div id="dialogue" role="dialog" aria-label="Conversation">
@@ -769,7 +784,7 @@
       <button type="button" class="titlelink" id="titleledger">Ledger and cars (L)</button>
       <button type="button" class="titlelink" id="titlehowto">How to play</button>
     </div>
-    <div class="stamp">BUILD R24</div>
+    <div class="stamp">BUILD R25</div>
   </div>
 
   <div class="overlay" id="upgrade" role="dialog" aria-label="Ledger">
@@ -832,7 +847,7 @@
 <div id="printsummary" aria-hidden="true"></div>
 <script>
 'use strict';
-/* Tickets, Please, BUILD R24. Fully 2D, side view, canvas pixel art. */
+/* Tickets, Please, BUILD R25. Fully 2D, side view, canvas pixel art. */
 const W = 480, H = 270;
 const cv = document.getElementById('game');
 let ctx = cv.getContext('2d');
@@ -855,7 +870,7 @@ function dither(x,y,w,h,c,step){ ctx.fillStyle=c; for(let j=0;j<h;j+=step) for(l
    to English, a missing English key shows the key itself. */
 const STRINGS = {
  en:{
-  'meta.title':'Tickets, Please, BUILD R24, a cozy 2D night train',
+  'meta.title':'Tickets, Please, BUILD R25, a cozy 2D night train',
   'hud.comfort':'passenger comfort','hud.word':'word of mouth',
   'hud.stores':'engine stores','hud.coal':'coal','hud.water':'water',
   'hud.sand':'sand','hud.low':'LOW','hud.empty':'EMPTY',
@@ -890,7 +905,7 @@ const STRINGS = {
   'tab.wardrobe':'Wardrobe','tab.house':'House','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'The conductor journal: stamped milestones, keepsakes, and the second line when the valley calls you a legend.',
-  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R24.',
+  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R25.',
   'ledger.choose.wardrobe':'Your train and the conductor wardrobe: name the train, paint its livery stripe, and dress the conductor. Cosmetic only, no stats, kept per conductor.',
   'ledger.choose.house':'The conductor house at Hearthcombe: cozy home upgrades shown on the named cottage in the dawn scene, plus one small rest bonus choice. Tab turns the ledger page.',
   'ledger.choose.shop':"Spend the night's takings. Cars, engine work and fittings appear on the train at once, labelled. Tab turns the ledger page.",
@@ -907,7 +922,7 @@ const STRINGS = {
   'toast.languageNow':'Language is now {v} ({note}), saved in the ledger'
  },
  fr:{
-  'meta.title':'Tickets, Please, BUILD R24, un petit train de nuit en 2D',
+  'meta.title':'Tickets, Please, BUILD R25, un petit train de nuit en 2D',
   'hud.comfort':'confort des voyageurs','hud.word':'bouche à oreille',
   'hud.stores':'réserves machine','hud.coal':'charbon','hud.water':'eau',
   'hud.sand':'sable','hud.low':'BAS','hud.empty':'VIDE',
@@ -942,7 +957,7 @@ const STRINGS = {
   'tab.wardrobe':'Garde-robe','tab.house':'Maison','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'Le journal du contrôleur : jalons tamponnés, souvenirs, et la deuxième ligne quand la vallée vous dit légende.',
-  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R24.',
+  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R25.',
   'ledger.choose.wardrobe':'Votre train et la garde-robe du contrôleur : nommez le train, peignez sa bande, habillez le contrôleur. Cosmétique seulement, sans stats, par contrôleur.',
   'ledger.choose.house':"La maison du contrôleur à Hearthcombe : améliorations douillettes montrées sur la chaumière nommée à l'aube, plus un petit choix de repos. Tab tourne la page du registre.",
   'ledger.choose.shop':'Dépensez la recette de la nuit. Voitures, machine et équipements apparaissent sur le train aussitôt, étiquetés. Tab tourne la page du registre.',
@@ -4687,7 +4702,8 @@ function drawStation(t){
   }
   if(stIdx<0) return;
   const key = stIdx+'/'+G.weather+'/'+repLevel()+'/'+G.variant+'/'+Math.round(dawnAmt()*4)
-    +'/'+(G.townEvent?G.townEvent.id:'none')+'/'+rosterPhase()+'/'+houseKey();
+    +'/'+(G.townEvent?G.townEvent.id:'none')+'/'+rosterPhase()+'/'+houseKey()
+    +'/'+(firstNightQuiet()?'quiet':'full');
   if(!stationCache[key]){
     const c = document.createElement('canvas');
     c.width = 580; c.height = 270;
@@ -4748,77 +4764,68 @@ function drawStation(t){
   ctx.restore();
 }
 /* R9 town event dressing, baked into the station cache so it costs
-   nothing per frame: bunting, a named banner, themed props above the
-   roofline and townsfolk heads along the platform edge. */
+   nothing per frame. R25 declutter: the red named banner over the
+   sign is gone. Tonight event is named once, on the platform notice
+   board with the word of mouth notes, and again in the timetable
+   ticket and the G prompt, so the banner only ever clipped behind
+   the arrival toast. Bunting hangs in the clear sky left of the
+   station sign and right of the notice board, never across a word,
+   and the themed props gather over the station building roof on
+   the left, clear of the sign (x 141 to 275, y 74 to 102) and the
+   board (x 330 to 414). Townsfolk heads stay along the platform. */
 function drawTownEventDressing(stIdx){
   const ev = G.townEvent;
   const grand = grandTourActive();
   if(!ev || (!grand && ev.station!==stIdx)) return;
   const cols = ['#c97a8a','#e8c96a','#9fc6b8','#f3e3bd','#7a9ab8'];
-  /* bunting swags across the canopy */
-  for(let sw=0;sw<4;sw++){
-    const x0 = 8+sw*118;
+  /* bunting swags in the clear zones only: two left of the sign,
+     one right of the notice board */
+  for(const [x0,x1] of [[6,70],[72,136],[420,476]]){
     ctx.strokeStyle='rgba(30,22,13,0.9)'; ctx.lineWidth=1.2;
-    ctx.beginPath(); ctx.moveTo(x0,92);
-    ctx.quadraticCurveTo(x0+59,108,x0+118,92); ctx.stroke();
-    for(let i=0;i<9;i++){
-      const k=i/8, bx=x0+k*118, by=92+Math.sin(k*Math.PI)*13;
-      ctx.fillStyle=cols[(i+sw)%cols.length];
+    ctx.beginPath(); ctx.moveTo(x0,84);
+    ctx.quadraticCurveTo((x0+x1)/2,97,x1,84); ctx.stroke();
+    for(let i=0;i<7;i++){
+      const k=i/6, bx=x0+k*(x1-x0), by=84+Math.sin(k*Math.PI)*11;
+      ctx.fillStyle=cols[(i+x0)%cols.length];
       ctx.beginPath(); ctx.moveTo(bx-4,by); ctx.lineTo(bx+4,by);
       ctx.lineTo(bx,by+8); ctx.closePath(); ctx.fill();
     }
   }
-  /* named banner over the sign */
-  ctx.font='bold 9px Georgia,serif'; ctx.textAlign='center';
-  const label = grand ? 'VALLEY GRAND TOUR' : ev.short+' TONIGHT';
-  const bw = ctx.measureText(label).width+26;
-  const bx0 = 322-bw/2;
-  px(bx0,36,bw,17,'#7c211c'); px(bx0+2,38,bw-4,13,'#8c2f28');
-  ctx.strokeStyle='#e8c96a'; ctx.lineWidth=1; ctx.strokeRect(bx0+2.5,38.5,bw-5,12);
-  ctx.fillStyle='#f8ecc9'; ctx.fillText(label,322,47.5);
-  for(const fx of [bx0+6,bx0+bw-6]){ px(fx-1,53,2,10,'#2c2118');
-    px(fx-3,63,6,7,'#e8c96a'); px(fx-1.5,65,3,3.4,'#fff3cf'); }
   const dressId = grand ? TOWN_EVENTS[stIdx].id : ev.id.replace(/-y2$/,'');
-  if(!grand && /-y2$/.test(ev.id)){
-    /* second year ribbon under the banner, gold on hearth red */
-    px(236,54,60,10,'#5e1c2c'); px(238,56,56,6,'#7c211c');
-    ctx.fillStyle='#ffd98a'; ctx.font='bold 6px Georgia,serif'; ctx.textAlign='center';
-    ctx.fillText('SECOND YEAR', 266, 61.4);
-  }
-  /* themed props along the roofline */
+  /* themed props over the building roof, left of the sign */
   if(dressId==='bramble-fair'){
-    for(let i=0;i<6;i++){ const jx=120+i*16;
+    for(let i=0;i<6;i++){ const jx=24+i*17;
       px(jx,84,9,11,i%2?'#8a2a42':'#a33f35'); px(jx+1,82,7,3,'#f3e3bd');
       px(jx+3,87,3,4,'rgba(255,255,255,0.5)'); }
-    for(let i=0;i<5;i++) px(330+i*14,86,3,3,'#8a2a42');
+    for(let i=0;i<6;i++) px(30+i*16,99,3,3,'#8a2a42');
   } else if(dressId==='market-night'){
-    for(let i=0;i<5;i++){ const lx=116+i*26;
-      px(lx,80,2,8,'#1e160d'); px(lx-4,88,10,12,i%2?'#c97a8a':'#e8c96a');
-      px(lx-4,88,10,2.4,'#fff6da'); }
-    for(const ax of [300,352]){ ctx.fillStyle='#2e5b55'; ctx.beginPath();
-      ctx.moveTo(ax,96); ctx.lineTo(ax+22,82); ctx.lineTo(ax+44,96);
+    for(let i=0;i<5;i++){ const lx=26+i*24;
+      px(lx,76,2,8,'#1e160d'); px(lx-4,84,10,12,i%2?'#c97a8a':'#e8c96a');
+      px(lx-4,84,10,2.4,'#fff6da'); }
+    for(const ax of [20,76]){ ctx.fillStyle='#2e5b55'; ctx.beginPath();
+      ctx.moveTo(ax,102); ctx.lineTo(ax+22,90); ctx.lineTo(ax+44,102);
       ctx.closePath(); ctx.fill();
-      for(let i=0;i<4;i++) px(ax+4+i*10,92,5,4,'#f3e3bd'); }
+      for(let i=0;i<4;i++) px(ax+4+i*10,98,5,4,'#f3e3bd'); }
   } else if(dressId==='observatory-night'){
-    for(let i=0;i<14;i++) px(96+hash(i*4.3)*300,30+hash(i*7.9)*34,2,2,'#e8ecff');
-    ctx.save(); ctx.translate(356,88); ctx.rotate(-0.62);
-    px(0,-3,42,6,'#8a5f22'); px(38,-4.4,8,9,PAL.brass); px(-7,-2.4,7,5,'#333a52');
+    for(let i=0;i<10;i++) px(16+hash(i*4.3)*112,34+hash(i*7.9)*30,2,2,'#e8ecff');
+    ctx.save(); ctx.translate(88,92); ctx.rotate(-0.62);
+    px(0,-3,38,6,'#8a5f22'); px(34,-4.4,8,9,PAL.brass); px(-7,-2.4,7,5,'#333a52');
     ctx.restore();
-    px(348,92,3,14,'#2c2118'); px(362,92,3,14,'#2c2118');
+    px(82,96,3,12,'#2c2118'); px(94,96,3,12,'#2c2118');
   } else if(dressId==='moth-festival'){
-    for(let i=0;i<9;i++){ const mx=104+i*34, my=66+Math.sin(i*1.7)*12;
+    for(let i=0;i<6;i++){ const mx=24+i*20, my=62+Math.sin(i*1.7)*9;
       px(mx-5,my,5,3,'#f3e3bd'); px(mx+1,my,5,3,'#e8d29e');
       px(mx-0.8,my-1,1.8,5,'#8a6a3d'); }
-    for(let i=0;i<6;i++){ const lx=128+i*40;
-      px(lx,88,1.6,6,'#1e160d'); px(lx-3.4,94,8.4,9,i%2?'#c97a8a':'#e8c96a'); }
+    for(let i=0;i<4;i++){ const lx=34+i*28;
+      px(lx,84,1.6,6,'#1e160d'); px(lx-3.4,90,8.4,9,i%2?'#c97a8a':'#e8c96a'); }
   } else if(dressId==='hearth-supper'){
-    for(let i=0;i<5;i++){ const hx=118+i*30;
-      px(hx,86,16,10,'#5d3320'); px(hx+2,82,12,5,'#7a4a2b');
-      px(hx+6,76,4,6,'rgba(222,216,232,0.8)'); }
-    for(let i=0;i<4;i++){ const gx=330+i*22;
+    for(let i=0;i<4;i++){ const hx=22+i*28;
+      px(hx,88,16,10,'#5d3320'); px(hx+2,84,12,5,'#7a4a2b');
+      px(hx+6,78,4,6,'rgba(222,216,232,0.8)'); }
+    for(let i=0;i<4;i++){ const gx=32+i*26;
       ctx.fillStyle='#f6ecd2'; ctx.beginPath();
-      ctx.ellipse(gx,92,7,2.6,0,0,7); ctx.fill();
-      px(gx-3,88,6,3,'#d99a35'); }
+      ctx.ellipse(gx,102,7,2.6,0,0,7); ctx.fill();
+      px(gx-3,98,6,3,'#d99a35'); }
   }
   /* townsfolk along the platform, heads and shoulders over the edge */
   const coats=['#7a3b4f','#2e5b55','#3d5a74','#8a4a2b','#5b4a7a','#96506a'];
@@ -4877,16 +4884,19 @@ function drawStationBody(st, stIdx, t){
   for(const cxp of [bx+150,bx+220,bx+278]) px(cxp,by+3,4,112,'#2c2118');
   for(const lx2 of [bx+110,bx+185,bx+252]){
     px(lx2,by+3,1.6,10,'#1e160d');
-    const halo2 = ctx.createRadialGradient(lx2+1,by+18,2,lx2+1,by+18,24);
+    const halo2 = ctx.createRadialGradient(lx2+1,by+18,2,lx2+1,by+18,17);
     halo2.addColorStop(0,'rgba(255,196,105,0.5)'); halo2.addColorStop(1,'rgba(255,196,105,0)');
-    ctx.fillStyle=halo2; ctx.fillRect(lx2-23,by-4,48,48);
+    ctx.fillStyle=halo2; ctx.fillRect(lx2-16,by+2,34,34);
     px(lx2-3.4,by+13,8.6,10,'#241806'); px(lx2-1.6,by+15,5,6.4,'#ffd98a');
     px(lx2-4.4,by+11,10.6,2.6,'#332e4a');
   }
-  /* hanging sign, sized to the name */
+  /* hanging sign, sized to the name. R25: the one station name
+     sign, centred at 208 so its right edge clears the Fogmere
+     water tower and the notice board, with bunting, lanterns and
+     event props all kept out of its frame. */
   ctx.font='bold 13px Georgia,serif';
   const signW = Math.max(112, ctx.measureText(st.name.toUpperCase()).width+30);
-  const signX = bx+198-signW/2;
+  const signX = 208-signW/2;
   /* posts and chains, double ruled board, brass finials */
   px(signX+10,by-34,3,32,'#2c2118'); px(signX+signW-13,by-34,3,32,'#2c2118');
   px(signX+9,by-37,5,4,PAL.brass); px(signX+signW-14,by-37,5,4,PAL.brass);
@@ -4897,9 +4907,9 @@ function drawStationBody(st, stIdx, t){
   for(const [dx2,dy2] of [[6,-24],[signW-8,-24],[6,-10],[signW-8,-10]])
     px(signX+dx2,by+dy2,2.2,2.2,PAL.brass);
   ctx.fillStyle='#2b1d12'; ctx.textAlign='center';
-  ctx.fillText(st.name.toUpperCase(), bx+198, by-15);
+  ctx.fillText(st.name.toUpperCase(), 208, by-15);
   ctx.fillStyle='#8a5f22'; ctx.font='bold 6px Georgia,serif';
-  ctx.fillText('VALLEY NIGHT LINE', bx+198, by-7.2);
+  ctx.fillText('VALLEY NIGHT LINE', 208, by-7.2);
   px(signX+8,by-4,2,5,'#191007'); px(signX+signW-10,by-4,2,5,'#191007');
   /* Mothlight earns its name; Hearthcombe has hearths behind the platform */
   /* per town silhouettes, R8 */
@@ -4921,16 +4931,16 @@ function drawStationBody(st, stIdx, t){
   }
   if(stIdx===1){
     /* water tower over the fog, reeds and puddles below */
-    px(272,86,4,128,'#241c2c'); px(308,86,4,128,'#241c2c');
+    px(278,86,4,128,'#241c2c'); px(310,86,4,128,'#241c2c');
     ctx.strokeStyle='#241c2c'; ctx.lineWidth=2.6; ctx.beginPath();
-    ctx.moveTo(274,120); ctx.lineTo(310,168); ctx.moveTo(310,120); ctx.lineTo(274,168);
+    ctx.moveTo(280,120); ctx.lineTo(312,168); ctx.moveTo(312,120); ctx.lineTo(280,168);
     ctx.stroke();
-    px(264,52,56,36,'#332a44'); dither(264,52,56,36,'rgba(0,0,0,0.3)',4);
-    for(let i=0;i<4;i++) px(264,60+i*8,56,1.6,'rgba(190,205,240,0.25)');
+    px(270,52,52,36,'#332a44'); dither(270,52,52,36,'rgba(0,0,0,0.3)',4);
+    for(let i=0;i<4;i++) px(270,60+i*8,52,1.6,'rgba(190,205,240,0.25)');
     ctx.fillStyle='#241c2c'; ctx.beginPath();
-    ctx.moveTo(260,52); ctx.lineTo(292,34); ctx.lineTo(324,52); ctx.closePath(); ctx.fill();
-    px(284,42,16,3,'rgba(215,226,245,0.75)');
-    px(289,88,6,16,'#241c2c'); px(290.4,104,3,10,'#7fb8d4');
+    ctx.moveTo(266,52); ctx.lineTo(296,34); ctx.lineTo(326,52); ctx.closePath(); ctx.fill();
+    px(288,42,16,3,'rgba(215,226,245,0.75)');
+    px(293,88,6,16,'#241c2c'); px(294.4,104,3,10,'#7fb8d4');
     for(let i=0;i<16;i++){
       const rx = 150+hash(i*6.3)*330;
       px(rx,204-hash(i*3.7)*7,1.4,10+hash(i)*7,'#2c4638');
@@ -5037,45 +5047,62 @@ function drawStationBody(st, stIdx, t){
     px(lx-4,144,11,13,'#241806'); px(lx-2,146,7,9,'#ffd98a'); px(lx-5,141,13,3,'#332e4a');
     px(lx-5,141,13,1,PAL.roofSnow);
   }
-  /* word of mouth noticeboard: pinned notes and brass stars grow
-     with reputation, so the valley itself shows how the train is spoken of.
-     R22: at Hearthcombe the board steps left so the conductor house
-     no longer covers its right edge in the dawn composition. */
-  const boardBx = stIdx===4 ? -20 : 0;
-  px(338+boardBx,86,4,128,'#2c2118'); px(398+boardBx,86,4,128,'#2c2118');
-  px(324+boardBx,58,92,6,'#332e4a'); px(324+boardBx,58,92,2,PAL.roofSnow);
-  px(328+boardBx,64,84,34,'#241806'); px(330+boardBx,66,80,30,'#4a3520');
-  ctx.fillStyle='#f3e3bd'; ctx.font='bold 7px Georgia,serif'; ctx.textAlign='center';
-  ctx.fillText('WORD OF MOUTH', 370+boardBx, 73.4);
-  for(let i=0;i<2+repLevel();i++){
-    const nx=334+boardBx+i*12, ny=77+(i%2)*3;
-    px(nx,ny,11,13, i%2?'#f8ecc9':'#e8d29e');
-    px(nx+2,ny+3,7,1,'#a97f3d'); px(nx+2,ny+6,7,1,'#a97f3d'); px(nx+2,ny+9,5,1,'#a97f3d');
-    px(nx+4,ny-1,3,3,'#d64541');
-  }
-  for(let i=0;i<repLevel();i++){
-    const sx=402+boardBx, sy=79+i*7;
-    ctx.fillStyle='#e8c96a'; ctx.beginPath();
-    for(let k=0;k<10;k++){
-      const a=-Math.PI/2+k*Math.PI/5, r=k%2?1.7:3.8;
-      const vx=sx+Math.cos(a)*r, vy=sy+Math.sin(a)*r;
-      if(k===0) ctx.moveTo(vx,vy); else ctx.lineTo(vx,vy);
+  /* R25 one platform notice board: word of mouth notes and brass
+     stars over tonight town event, in a single frame with a clear
+     hierarchy, clear of the station sign and under the arrival
+     toast at largest text. This board is where the event is named
+     on the platform now that the red banner is gone; the second
+     year variants say so in their event line. On a first night the
+     board waits with the quiet HUD until the first arrival, then
+     it is there at every stop as before. At Hearthcombe the board
+     steps left so the conductor house keeps its own frame. */
+  if(!firstNightQuiet()){
+    const boardBx = stIdx===4 ? -20 : 0;
+    const bx0 = 330+boardBx;
+    px(bx0+10,86,4,128,'#2c2118'); px(bx0+70,86,4,128,'#2c2118');
+    px(bx0-4,68,92,5,'#332e4a'); px(bx0-4,68,92,2,PAL.roofSnow);
+    px(bx0,72,84,32,'#241806'); px(bx0+2,74,80,28,'#4a3520');
+    ctx.fillStyle='#f3e3bd'; ctx.font='bold 7px Georgia,serif'; ctx.textAlign='center';
+    ctx.fillText('WORD OF MOUTH', bx0+42, 80.4);
+    for(let i=0;i<2+repLevel();i++){
+      const nx=bx0+6+i*12, ny=83+(i%2)*2;
+      if(nx>bx0+62) break;
+      px(nx,ny,11,10, i%2?'#f8ecc9':'#e8d29e');
+      px(nx+2,ny+3,7,1,'#a97f3d'); px(nx+2,ny+6,7,1,'#a97f3d');
+      px(nx+4,ny-1,3,3,'#d64541');
     }
-    ctx.closePath(); ctx.fill();
+    for(let i=0;i<repLevel();i++){
+      const sx=bx0+76, sy=85+i*5;
+      if(sy>94) break;
+      ctx.fillStyle='#e8c96a'; ctx.beginPath();
+      for(let k=0;k<10;k++){
+        const a=-Math.PI/2+k*Math.PI/5, r=k%2?1.5:3.4;
+        const vx=sx+Math.cos(a)*r, vy=sy+Math.sin(a)*r;
+        if(k===0) ctx.moveTo(vx,vy); else ctx.lineTo(vx,vy);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    px(bx0+5,95.4,74,1,'rgba(232,201,106,0.55)');
+    if(G.townEvent){
+      const label = grandTourActive() ? 'VALLEY GRAND TOUR'
+        : G.townEvent.short;
+      let fs = 7;
+      do{ ctx.font='bold '+fs+'px Georgia,serif'; fs-=0.5; }
+      while(ctx.measureText(label).width>76 && fs>=4.5);
+      ctx.fillStyle='#ffd98a'; ctx.textAlign='center';
+      ctx.fillText(label, bx0+42, 102.2);
+      px(bx0+40,96.4,4,4,'#d64541');
+    } else {
+      ctx.fillStyle='rgba(243,227,189,0.75)';
+      ctx.font='italic 6px Georgia,serif'; ctx.textAlign='center';
+      ctx.fillText('the valley line, nightly', bx0+42, 102);
+    }
   }
-  /* R9 noticeboard poster: tonight town event and carriage of faces,
-     pinned under the word of mouth board at every station */
-  if(G.townEvent){
-    px(324+boardBx,82,92,18,'#241806'); px(326+boardBx,84,88,14,'#f8ecc9');
-    ctx.fillStyle='#7c211c'; ctx.font='bold 6.5px Georgia,serif'; ctx.textAlign='center';
-    ctx.fillText(G.townEvent.short, 370+boardBx, 90.4);
-    ctx.fillStyle='#5d4423'; ctx.font='italic 6px Georgia,serif';
-    ctx.fillText(rosterPhase() ? 'new faces tonight: '+newFacesTonight().slice(0,2).join(', ')
-                               : 'old friends tonight', 370+boardBx, 96.6);
-    px(368+boardBx,81,4,4,'#d64541');
-  }
+  if(stIdx===4) drawConductorHouse();
   /* station stores: coal pile, water crane and sand bin, labelled,
-     so taking on supplies is a place, not a menu abstraction */
+     so taking on supplies is a place, not a menu abstraction.
+     R25: the crane plate hangs small under its arm, clear of the
+     notice board, the house windows and the stationmaster plate. */
   px(412,202,26,12,'#241a10'); px(416,196,18,8,'#33241a'); px(420,192,10,6,'#241a10');
   dither(414,198,22,10,'#4a3a28',3);
   px(462,96,4,118,'#2c2118'); px(434,96,32,5,'#2c2118'); px(434,96,4,18,'#3a2c1c');
@@ -5083,13 +5110,13 @@ function drawStationBody(st, stIdx, t){
   px(452,198,22,16,'#7a5a33'); px(452,198,22,4,'#e8d29e'); px(454,202,18,2,'#c9a45c');
   ctx.fillStyle='#f3e3bd'; ctx.font='bold 7px Georgia,serif'; ctx.textAlign='center';
   px(408,181,36,11,'#241806'); ctx.fillText('COAL',426,189.4);
-  px(420,81,52,11,'#241806'); ctx.fillText('WATER CRANE',446,89.4);
   px(448,181,30,11,'#241806'); ctx.fillText('SAND',463,189.4);
+  px(441,101,2,3,'#a97f3d');
+  px(428,104,30,11,'#241806'); ctx.fillText('WATER',443,112.4);
   /* bench, crates, luggage trolley */
   px(352,200,44,4,PAL.wood); px(352,192,44,3,PAL.woodLight); px(355,204,4,10,PAL.woodDark); px(389,204,4,10,PAL.woodDark);
   px(414,196,18,18,'#7a5a33'); px(414,196,18,3,'#96703f'); px(422,196,2,18,'#5d4423');
   px(418,180,15,15,'#8a6a3d'); px(418,180,15,3,'#a87f47');
-  if(stIdx===4) drawConductorHouse();
   ctx.restore();
 }
 /* R21 the conductor house at Hearthcombe: a named cottage at the
@@ -6336,8 +6363,11 @@ function drawTrain(t){
   ctx.moveTo(eng.x+24+Math.cos(rot)*6,228+Math.sin(rot)*6);
   ctx.lineTo(eng.x+76+Math.cos(rot)*8,226+Math.sin(rot)*8); ctx.stroke();
   for(const car of LAYOUT.cars) drawCarPlate(car);
-  /* R19 livery stripe along every car skirt and roofline, and the
-     train name plate on the engine, painted in the ledger */
+  /* R19 livery stripe along every car skirt and roofline. R25:
+     the extra train name plate that sat on the engine roofline is
+     gone, merged into the two line plate every car already carries
+     (R20, engine included), so the platform end holds one sign at
+     a time: notice board, water plate, stationmaster plate. */
   {
     const liv = liveryItem(save.livery);
     for(const car of LAYOUT.cars){
@@ -6345,19 +6375,6 @@ function drawTrain(t){
       px(car.x-3,213,car.w+6,1,'rgba(255,246,218,0.55)');
       px(car.x,117,car.w,2,liv.colour);
     }
-    const name = trainName().toUpperCase();
-    let fontSize = 8;
-    ctx.textAlign='center';
-    do{ ctx.font='bold '+fontSize+'px Georgia,serif'; fontSize-=0.5; }
-    while(ctx.measureText(name).width>86 && fontSize>=5);
-    const tw = Math.min(96, Math.max(52, ctx.measureText(name).width+14));
-    const nx = eng.x+eng.w/2-tw/2, ny = 96;
-    px(nx,ny,tw,12,'#241806');
-    ctx.strokeStyle=liv.colour; ctx.lineWidth=1.6;
-    ctx.strokeRect(nx+0.8,ny+0.8,tw-1.6,10.4);
-    px(nx+3,ny+2,tw-6,1,'rgba(255,246,218,0.35)');
-    ctx.fillStyle='#ffd98a'; ctx.fillText(name, eng.x+eng.w/2, ny+9);
-    px(eng.x+eng.w/2-1,ny+12,2,6,'#a97f3d');
   }
   ctx.restore();
 }
@@ -6581,17 +6598,32 @@ function positionToast(){
   const el = $('toast');
   if(el.style.display!=='block') return;
   const tt = $('timetable').getBoundingClientRect();
-  const st = $('stage').getBoundingClientRect();
-  const dockRight = document.body.classList.contains('text-largest');
   const purse = $('purse').getBoundingClientRect();
-  const want = dockRight && purse.height>4
-    ? Math.round(purse.bottom-st.top+16)
-    : tt.height>4 ? Math.round(tt.bottom-st.top+24)
-    : Math.round(st.height*0.15);
-  /* R21 audit: a tall largest-text timetable must not push the toast
-     down into the gauges and caption */
-  const maxTop = Math.round(st.height - el.offsetHeight - 214);
-  el.style.top = Math.max(8, Math.min(want, maxTop))+'px';
+  const st = $('stage').getBoundingClientRect();
+  /* R25: the arrival toast sits in the clear sky between the
+     timetable and the purse when that gap fits it, above every
+     platform sign, instead of under the timetable where it clipped
+     the event banner and covered the station sign. When the gap is
+     too narrow (largest text, smaller window) it docks under the
+     purse, small enough to end above the notice board. */
+  const gap = purse.left - tt.right;
+  if(gap >= 300 && tt.height > 4 && purse.height > 4){
+    el.style.left = Math.round(tt.right - st.left + gap/2) + 'px';
+    el.style.right = 'auto';
+    el.style.maxWidth = Math.min(480, gap - 24) + 'px';
+    el.style.top = '14px';
+    el.style.transform = 'translateX(-50%) rotate(-1deg)';
+  } else {
+    el.style.left = 'auto';
+    el.style.right = '16px';
+    el.style.maxWidth = 'min(420px,34vw)';
+    el.style.transform = 'rotate(-1deg)';
+    const want = purse.height > 4
+      ? Math.round(purse.bottom - st.top + 12)
+      : Math.round(st.height * 0.15);
+    const maxTop = Math.round(st.height - el.offsetHeight - 214);
+    el.style.top = Math.max(8, Math.min(want, maxTop)) + 'px';
+  }
 }
 window.addEventListener('resize', positionToast);
 /* R7 captions: key sounds written on a brass plate, toggleable.
@@ -8072,7 +8104,7 @@ function nightRecapText(){
     return save.lastRecapText;
   const endStation = STATIONS[routeEnd()].name;
   const lines = [];
-  lines.push('Tickets, Please, BUILD R24');
+  lines.push('Tickets, Please, BUILD R25');
   lines.push('Night recap: '+slotLabel(activeSlot,save)+
     ', night '+Math.max(1,save.runs)+', '+timetable().name+' timetable');
   lines.push('Route: Bramblewick to '+endStation+', '+
@@ -8217,7 +8249,7 @@ function renderRecapBox(){
   });
   $('recap-print').addEventListener('click', ()=>{
     const el2 = $('printsummary');
-    el2.innerHTML = '<h1>Tickets, Please, BUILD R24</h1>' +
+    el2.innerHTML = '<h1>Tickets, Please, BUILD R25</h1>' +
       '<div>'+escHtml(slotLabel(activeSlot,save))+
       ', the conductor journal summary.</div>' +
       '<h2>Night recap</h2><pre>'+escHtml(nightRecapText())+'</pre>' +
@@ -8280,13 +8312,15 @@ function renderGuidePage(){
     '<h3>Second year and the conductor house, BUILD R21</h3>' +
     '<div>The valley year is twelve nights. From <b>year two</b> (after night 12) every town runs the <b>second year variant</b> of its event, Bramble Fair rematch, lantern parade, comet return, lead moth and your chair at the hearth supper, with the same guest a year on and new priced choices. Returning passengers greet you with where their story went over the year. The journal holds a <b>year page</b> with the year standing, the variants and the arcs met. A night seed still picks which event and faces ride; the year itself is your real year.</div>' +
     '<div>The ledger <b>House</b> page sells cozy upgrades for your cottage at Hearthcombe: window boxes, porch lanterns, garden gate, wood stove, reading nook and a quilted guest bunk. Each appears on the named house in the dawn scene at once; press an owned card to put it away or show it again. Cosmetic, plus one <b>rest bonus choice</b> that wakes with the first upgrade: <b>Deep Rest</b> halves curve, skid, gust and hard arrival comfort losses, <b>Hearth Tea at Dusk</b> starts the tender with 10 more coal and water to its cap, <b>Porch Dawn</b> pays 6 coins at dawn. Change the choice free in the ledger. House and rest are kept per conductor, kept on a second line, and carried in save codes.</div>' +
+    '<h3>One sign per station, BUILD R25</h3>' +
+    '<div>Each platform now reads in one glance: the station name sign stands clear of bunting, lanterns and props, tonight town event is named on the one platform notice board with the word of mouth notes (the separate red banner is gone, the event itself is unchanged, still <b>G</b> at its stop), and the train name rides the car plates alone so the stationmaster plate has the platform end to itself. On a first night the notice board waits with the rest of the quiet HUD until the first arrival. Nothing was removed from the night; the signs simply stopped shouting over each other.</div>' +
     '<h3>Language, BUILD R22</h3>' +
     '<div>The pause card and the ledger settings carry a <b>Language</b> choice: English, or <b>Français (partiel)</b>. French covers the core menus, pause card, ledger tabs and HUD labels from one string table. Story, dialogue, ledger cards and canvas plates stay English for now, and the toggle says so. The choice is kept per conductor and carried in save codes; older saves start in English.</div>' +
     '<h3>Milestone audit, BUILD R20</h3>' +
     '<div>Every system was walked end to end: every guide key answers in its moment and explains itself out of it, every ledger page and button was pressed, and the Maren mail bonuses and Ivo lantern burn and curve call were measured in motion. Favour dialogue ducks the ambient sound deeper, a town perk unlocks with a soft chime, and a new weekly best earns a gentle fanfare. No stationmaster voices; the platform keeps its quiet. Every car now carries the train name plate in the livery frame, and each stationmaster wears a small town badge in their dialogue portrait.</div>' +
     '<h3>Town perks, your train and the weekly challenge, BUILD R19</h3>' +
     '<div>Repeat favours deepen each town. At <b>three favours</b> in a town its stationmaster unlocks a small town perk for good, named on their platform plate: Agnes <b>Jam Tin Prices</b> (station stores 10 percent less), Ivo <b>Lantern Forecast</b> (front legs burn less, curves called earlier), Celeste <b>Star Chart Calm</b> (comfort rises 3 at every arrival, comfort notes cap 3 not 4), Maren <b>Paper Wing Post</b> (mail exchanges pay 2 more, terminus mail 4 more, a mail contract 5 more) and Odell <b>Hearth Dawn</b> (8 coins at dawn). Talk with <b>O</b> to see your count toward each perk. Tallies and perks persist per conductor and ride in save codes.</div>' +
-    '<div>On the ledger <b>Wardrobe</b> page, name your train and paint its livery stripe: six stripe colours, free to change, cosmetic only. The name rides a two line plate on every car, a larger plate on the engine, the stripe runs every car skirt and roofline, and both are kept per conductor and carried in save codes.</div>' +
+    '<div>On the ledger <b>Wardrobe</b> page, name your train and paint its livery stripe: six stripe colours, free to change, cosmetic only. The name rides a two line plate on every car, engine included, the stripe runs every car skirt and roofline, and both are kept per conductor and carried in save codes.</div>' +
     '<div>The journal seed box shows this week <b>weekly challenge seed</b>, worked out from the calendar week on this machine, no server and nothing external. One click applies it as tonight seed; bring that seed home to dawn and your best result for that seed, coins and comfort, is kept in the journal for this conductor. Past weeks stay listed. Clear the seed any time for the valley rotation.</div>' +
     '<h3>Stationmasters, wardrobe and the night recap</h3>' +
     '<div>Every town has its stationmaster on the platform, name plate and lamp: Agnes at Bramblewick, Ivo at Fogmere, Celeste at Starfall, Maren at Mothlight and Odell at Hearthcombe. Press <b>O</b> at a stop to talk. Once word of mouth reaches their gate, reputation 2, 4, 7, 10 and 13 along the line, each offers one small favour a night: a priced choice of minutes against coins, comfort or stores, never a chore, and declining costs nothing. The first favour in each town raises reputation by one. At Hearthcombe the dawn ledger waits while the Odell favour is on offer; press L whenever you are ready for it. There is no sixth station; the five towns simply know you better.</div>' +
@@ -8296,9 +8330,9 @@ function renderGuidePage(){
     '<div>The music box plays a gentle original motif for tonight\'s season, winter, spring, summer or autumn, written for this game. It ducks under conversation, deeper under a stationmaster favour, follows <b>M</b> mute and the volume keys, and is captioned when a motif begins.</div>' +
     '<div>If the recorded beds cannot load, the synthesis mix carries the night alone. If browser saving is unavailable, as in a private window, the night still runs for this session and a save code from the journal keeps a conductor safe.</div>' +
     '<h3>Credits and sources</h3>' +
-    '<div>Tickets, Please, <b>BUILD R24</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
+    '<div>Tickets, Please, <b>BUILD R25</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
     '<div>Recorded sound beds are public domain and CC0 recordings from Wikimedia Commons, trimmed and looped: country night crickets, rain, rain and thunder, a Bremerhaven fog signal, hearth crackle, a tea pour, church bells, pass wind, a departing train bed and dawn birds. Full per file provenance, authors and licences are kept in <b>assets/SOURCES.md</b> with the game. Synthesis cues, rail clacks, punch, bell, coin and music box, are written for this game. No copyrighted music.</div>' +
-    '<div>Desktop only. Progress saves in your browser; R1 to R22 saves load and migrate as conductor one, keeping their timetable.</div>' +
+    '<div>Desktop only. Progress saves in your browser; R1 to R24 saves load and migrate as conductor one, keeping their timetable.</div>' +
     '</div>';
   renderBindBox('guidebinds','guide');
   for(const id of ['cozy','brisk','nightmail']){
@@ -10559,7 +10593,7 @@ toTitle();
 let lastTs = performance.now(), fpsAcc=0, fpsN=0, fpsShown=60, worstFrame=0;
 let workMs=0, workN=0, workWorst=0, workWindow=0, workWindowN=0;
 window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.level(),
-  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R24',
+  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R25',
   settings:()=>settingsLabels(), paused:()=>paused,
   title:()=>({begin:document.getElementById('beginlab').textContent,
     links:[...document.querySelectorAll('#title button')]
@@ -10574,6 +10608,35 @@ window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.leve
     sample:{pauseResume:t('pause.resume'), tabHouse:t('tab.house'),
       hudComfort:t('hud.comfort')}}),
   houseFrame:()=>Object.assign({},HOUSE_FRAME),
+  /* R25 sign audit: canvas rects of every platform sign at the
+     current station, so the overlap check reads the same geometry
+     the drawing uses. Stationmaster plate follows the perk line. */
+  signLayout:()=>{
+    const st = STATIONS[G.station];
+    const c = document.createElement('canvas').getContext('2d');
+    c.font='bold 13px Georgia,serif';
+    const signW = Math.max(112, c.measureText(st.name.toUpperCase()).width+30);
+    const sm = stationmasterHere();
+    const perkOn = sm ? townPerkUnlocked(sm.id) : false;
+    let smRect = null;
+    if(sm){
+      c.font='bold 7px Georgia,serif';
+      const nameW = c.measureText(sm.name.toUpperCase()).width+14;
+      c.font='bold 6px Georgia,serif';
+      const perkW = perkOn ? c.measureText(sm.perk.plate).width+14 : 0;
+      const tw = Math.max(nameW, perkW);
+      const sx = G.camX+446;
+      smRect = {x:Math.round(clamp(sx-tw/2, G.camX+4, G.camX+W-tw-4)-G.camX),
+        y:perkOn?140:150, w:Math.round(tw), h:perkOn?23:13};
+    }
+    return {station:st.name, quiet:firstNightQuiet(),
+      sign:{x:Math.round(208-signW/2), y:74, w:Math.round(signW), h:28},
+      board:firstNightQuiet() ? null
+        : {x:G.station===4?310:330, y:68, w:84, h:36},
+      water:{x:428, y:104, w:30, h:11},
+      stationmaster:smRect,
+      event:G.townEvent ? G.townEvent.short : null};
+  },
   keybinds:()=>Object.assign({}, save.keybinds),
   inputMode:()=>inputMode,
   gamepad:()=>({connected:padState.connected, id:padState.id,

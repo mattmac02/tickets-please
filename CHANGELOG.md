@@ -1,8 +1,43 @@
 # Tickets, Please, changelog
 
 One small night train, built in numbered rounds. Every round keeps
-older saves working: R1 to R23 saves load and migrate in place.
+older saves working: R1 to R24 saves load and migrate in place.
 Desktop only, fully 2D, side view, no external requests.
+
+## BUILD R25, one sign per station
+
+- Coordinator inspection of the R24 first station frame found the
+  remaining clutter: bunting flags and jam jars over the
+  Bramblewick sign, a clipped FAIR TONIGHT banner behind the
+  arrival toast, the word of mouth board and BRAMBLE FAIR poster
+  stacked beside it, a VALLEY NIGHT plate on the engine roofline
+  and the stationmaster name plate crowding the platform end.
+- One station name sign per platform, centred clear of the Fogmere
+  water tower, never overlapped by bunting, lantern halos or event
+  props. Bunting hangs in the clear sky left of the sign and right
+  of the notice board; themed props gather over the station
+  building roof on the left.
+- The red event banner is merged into one platform notice board:
+  word of mouth notes and brass stars over tonight event line,
+  second year variants named in that line, grand tour named there
+  too. The event itself is unchanged, still G at its stop, still
+  in the timetable ticket. On a first night the board defers with
+  the quiet HUD and returns at the first arrival.
+- The duplicate engine roofline name plate is merged into the two
+  line plate every car carries, engine included, so the
+  stationmaster plate and its perk line collide with nothing. The
+  water crane plate hangs small under the crane arm, clear of the
+  board, the conductor house windows and the stationmaster.
+- Arrival toast sits in the clear sky between timetable and purse
+  when that gap fits, above every sign; when it does not, it docks
+  under the purse small enough to end above the board header. At
+  largest text the forecast and route strip hold standard size on
+  a wider timetable ticket, so the stub ends above the station
+  sign at 1280x720 and 1024x640. Audited all five stations at both
+  sizes, largest text, before and after pairs in screenshots/r25.
+- No function deleted, title untouched, first minute prompts
+  untouched. Saves compatible: R1 to R24 saves load unchanged,
+  save codes stay TP14.
 
 ## BUILD R24, first minute clarity
 

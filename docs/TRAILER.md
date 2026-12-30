@@ -1,27 +1,30 @@
-# Tickets, Please, trailer storyboard and capture, BUILD R24
+# Tickets, Please, trailer storyboard and capture, BUILD R25
 
 Draft only. Nothing here has been uploaded anywhere. The capture is
 in-game only: no external assets, no generated painting, no third
-party music or footage. Capture script: `tools/trailer-r22.mjs`,
-output `screenshots/r22/trailer-30s.webm` (1280 x 720, silent).
-R23 adds the audio edit: `tools/trailer-audio-r23.mjs` muxes the
-game own sound under that silent capture, output
-`screenshots/r23/trailer-30s-audio.webm` with burned captions and a
+party music or footage. R25 recaptures the picture on the current
+build: capture script `tools/trailer-r25.mjs`, output
+`screenshots/r25/trailer-30s.webm` (1280 x 720, silent), keeping
+the R23 audio and captions approach. `tools/trailer-audio-r25.mjs`
+muxes the game own sound under the silent capture, output
+`screenshots/r25/trailer-30s-audio.webm` with burned captions and a
 sidecar `trailer-30s.srt`. One frame per shot and a contact sheet
-stay with the R22 capture.
+stay with the R25 capture. The R22 picture and R23 audio edit are
+superseded; the quiet title, first minute and decluttered station
+signs are what the trailer now shows.
 
 ## How the capture is made, honestly
 
 Seeded saves are setup only (full train, second year, furnished
 house). Shots 1 to 7 are driven with real keyboard and mouse input
 through the shipped build. Shot 8, the dawn house, is placed at the
-terminus the same way `tools/shot-r22.mjs` frames it, because a real
+terminus the same way the station audit frames it, because a real
 night to dawn runs minutes, not seconds; real-input dawn proof is
 the playtest dawn section, and the frame is labelled staged wherever
 it is used. Cuts at 13s and 20s reload to the ticket. The whole
 sequence is timed to 30 seconds of wall clock.
 
-Playwright video carries no audio track, so R23 builds the track
+Playwright video carries no audio track, so the audio script builds the track
 from the shipped game own sound and muxes it with ffmpeg. The beds
 are the recorded beds decoded from `assets/audio-data.js`
 (provenance in `assets/SOURCES.md`, public domain and CC0):
@@ -33,20 +36,19 @@ code, same notes, root, step and harmonic decay, ducked under the
 dialogue and pause shots, with soft original coin and bell cues at
 the ledger and dawn cards. No copyrighted music, same rule as the
 game. The mix is loudness measured and normalised: see
-`screenshots/r23/trailer-audio.txt` for the integrated LUFS and
+`screenshots/r25/trailer-audio.txt` for the integrated LUFS and
 true peak of the mix and of the final file. Captions are the shot
 list cards below, burned in with libass and also shipped as the
-sidecar srt, so either can be judged. Honest limits: the picture
-still shows the BUILD R22 stamp in frame, because the capture is
-the R22 capture; recapture on R24 before any public use. The beds
+sidecar srt, so either can be judged. Honest limits: the beds
 are looped and faded to the shot timing, not recorded from a live
-playthrough of these exact shots.
+playthrough of these exact shots, and shot 8 is staged placement,
+labelled as such. Nothing uploaded.
 
 ## Shot list, 30 seconds
 
 | Time | Shot | What the viewer sees | Caption card for the edit |
 | --- | --- | --- | --- |
-| 0:00 to 0:04 | Title ticket, slow pan along the lit cutaway, second year ticket | The whole train warm against the indigo night, timetable choices on the ticket | Tickets, Please |
+| 0:00 to 0:04 | Quiet title, slow pan along the lit cutaway | The whole train warm against the indigo night, one punched ticket to begin | Tickets, Please |
 | 0:04 to 0:08 | Bramblewick platform, conductor walks the cars and punches a ticket, dialogue opens | Every passenger visible at once, a face and a story, not a menu | Punch tickets. Pour tea. Listen. |
 | 0:08 to 0:13 | Departure, throttle up, valley run with gauges live | Speed, coal, water and sand in brass and paper, parallax valley | Mind the curves in fog and snow. |
 | 0:13 to 0:17 | Ledger House page, six cottage upgrades and the rest choice | Spend the night takings on home, shown at dawn | Furnish the cottage at the end of the line. |
@@ -72,21 +74,24 @@ release shape. No price, date or platform claim is made here.
 
 ## Re-capture
 
-`node tools/trailer-r22.mjs` rebuilds the silent video, frames and
+`node tools/trailer-r25.mjs` rebuilds the silent video, frames and
 marks from the current `index.html`. If a shot drifts (dialogue
 timing, boarding), the frame marks in `trailer-capture.txt` show
 it; fix the waits, never fake the frame.
-`node tools/trailer-audio-r23.mjs` rebuilds the audio mux, burned
+`node tools/trailer-audio-r25.mjs` rebuilds the audio mux, burned
 captions, sidecar srt and loudness log from the silent capture and
 the shipped beds.
 
-## R24 verification of the parked audio edit
+## R25 recapture verification
 
-Verified in place, not recaptured: `screenshots/r23/trailer-30s-audio.webm`
-is 5,551,833 bytes, 29.868 seconds, 1280x720 vp8 video with an opus
-audio track (ffprobe), final loudness integrated -16.70 LUFS, true
-peak -1.35 dBTP (`screenshots/r23/trailer-audio.txt`), with the
-eight card sidecar `screenshots/r23/trailer-30s.srt` matching the
-shot list below. Honest limit stands: the picture is the R22
-capture and shows that build stamp and the old title, so recapture
-on R24 before any public use. Nothing uploaded.
+Recaptured on BUILD R25 after the sign declutter was verified:
+`screenshots/r25/trailer-30s.webm` is 8,406,314 bytes silent,
+`screenshots/r25/trailer-30s-audio.webm` is 5,164,495 bytes,
+30.008 seconds, 1280x720 vp8 video with an opus audio track
+(ffprobe), final loudness integrated -16.72 LUFS, true peak
+-1.35 dBTP (`screenshots/r25/trailer-audio.txt`), eight card
+sidecar `screenshots/r25/trailer-30s.srt`, frame marks in
+`screenshots/r25/trailer-capture.txt`, zero page or external
+errors. The 30 second clock starts once the title is up, so a slow
+headless load does not stretch the shots. Shot 8 dawn placement
+stays staged and labelled. Nothing uploaded.

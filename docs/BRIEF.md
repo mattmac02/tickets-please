@@ -62,12 +62,12 @@ Agreed Dec 29, 2026. Matt directed: use all skills, context, and notes gathered 
 ## Update Dec 29, 2026 4:36pm Toronto
 - Matt: skip mobile/touch entirely, desktop is the platform. R7 is desktop accessibility, performance hardening, polish, bug hunt, then weakest verified area. Report per round, do not hold milestones.
 
-## Status, BUILD R24
+## Status, BUILD R25
 
 The brief above is the original Dec 29, 2026 agreement, kept as
 written. Where the game stands now:
 
-- Built and verified locally through R24: the full core loop
+- Built and verified locally through R25: the full core loop
   (depart, drive against curve signs and the chosen timetable,
   board, walk the cutaway, punch, pour, serve, dim, decide, earn,
   upgrade with labelled cars and fittings, dawn ledger, save and
@@ -77,6 +77,18 @@ written. Where the game stands now:
   profiles, the twelve night calendar, photo moments, night seed
   and save codes, seasonal music box motifs, and resilience for
   blocked audio, storage and WebAudio.
+- R25 one sign per station: station scene sign declutter at all
+  five stations, night one and veteran. One readable station name
+  sign clear of bunting, lanterns and props; the red event banner
+  merged into one platform notice board (word of mouth over tonight
+  event, deferred on night one until the first arrival); duplicate
+  engine roofline name plate merged into the car plates so the
+  stationmaster plate stands alone; arrival toast in the sky gap
+  between timetable and purse; largest text forecast holds standard
+  size so the timetable ends above the sign at 1280x720 and
+  1024x640, before and after pairs in screenshots/r25. Title and
+  first minute prompts untouched, no function deleted. Save codes
+  stay TP14, R1 to R24 saves load unchanged.
 - R24 first minute clarity: title untouched. The first night hint
   tag, previously unstyled behind the timetable, is now one punched
   ticket prompt at a time (walk, punch, optional tea, depart,
@@ -138,7 +150,7 @@ written. Where the game stands now:
   forecast and front burn eased with earlier curve calls, Celeste
   comfort +3 at arrivals and notes cap 3, Maren mail pay up, Odell
   8 coins at dawn), named on the platform plate; train name and
-  six livery stripe colours in the ledger, name plate on the engine
+  six livery stripe colours in the ledger, name plate on every car
   and title ticket, cosmetic, per conductor, in save codes; weekly
   challenge seed from the ISO calendar week, one click apply in
   the journal, local best result per seed recorded at dawn, no
@@ -168,7 +180,7 @@ written. Where the game stands now:
   finalised.
 - Hard rules held every round: fully 2D side view pixel cutaway,
   no 3D, no Blender, no emojis, no em dashes, decisions over
-  chores, desktop only, save compatibility R1 to R23, no external
+  chores, desktop only, save compatibility R1 to R24, no external
   requests, authored art with CC0 and public domain recorded beds
   only (see `assets/SOURCES.md`).
 - Still open, honestly: Matt's laptop frame rate and look govern
