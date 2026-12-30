@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets, Please, BUILD R22, a cozy 2D night train</title>
+<title>Tickets, Please, BUILD R23, a cozy 2D night train</title>
 <meta name="description" content="Tickets, Please is a fully 2D pixel cutaway night train game. Punch tickets, pour tea, mind the weather front, keep the timetable you chose, and bring everybody home by morning.">
 <meta name="theme-color" content="#141a33">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tickets, Please, BUILD R22">
+<meta property="og:title" content="Tickets, Please, BUILD R23">
 <meta property="og:description" content="One small night train, five stations, everybody home by morning. Cozy, Brisk or Night Mail timetables, a weather front moving across the valley, and tea for the carriage.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Tickets, Please, BUILD R22">
+<meta name="twitter:title" content="Tickets, Please, BUILD R23">
 <meta name="twitter:description" content="A fully 2D pixel cutaway night train. Punch tickets, pour tea, mind the front, keep your timetable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141a33'/%3E%3Crect x='3' y='12' width='22' height='10' fill='%23a06a34'/%3E%3Crect x='6' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='13' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='20' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Ccircle cx='9' cy='24' r='3' fill='%23c9973f'/%3E%3Ccircle cx='21' cy='24' r='3' fill='%23c9973f'/%3E%3Crect x='25' y='8' width='3' height='6' fill='%23f3e3bd'/%3E%3C/svg%3E">
 <style>
@@ -190,41 +190,44 @@
   /* Full overlays: title and upgrade */
   .overlay{position:absolute; inset:0; z-index:10; display:none;
     align-items:center; justify-content:center; flex-direction:column;}
-  #title{background:linear-gradient(rgba(10,13,32,.08), rgba(10,13,32,.45) 78%); overflow-y:auto; padding:10px 0;}
-  #title h1{font-size:clamp(38px,calc(7.4vw / var(--ts,1)),88px); line-height:.95; text-align:center;
+  /* BUILD R23 title: one quiet screen. Title, one line of vibe,
+     the train breathing behind, one punched ticket to begin, and
+     two quiet links. Everything else lives in the ledger. */
+  #title{background:linear-gradient(rgba(10,13,32,.34), rgba(10,13,32,0) 34%,
+      rgba(10,13,32,0) 62%, rgba(10,13,32,.5));
+    overflow:hidden; padding:6vh 0 5vh; justify-content:flex-start;}
+  #title h1{font-size:clamp(44px,calc(7.4vw / var(--ts,1)),88px); line-height:.95; text-align:center;
     color:#fdf3d4; font-variant:small-caps; letter-spacing:.015em;
     text-shadow:0 3px 0 #8a5f22, 0 7px 26px rgba(0,0,0,.85), 0 0 44px rgba(255,184,92,.35);}
   #title h1 i{color:var(--amber);}
-  #title .tag{color:#e8d29e; font-style:italic; font-size:clamp(14px,1.9vw,20px);
-    margin:6px 0 14px; text-shadow:0 2px 8px #000;}
-  #ticket{pointer-events:auto; cursor:pointer; position:relative; width:min(460px,84%);
+  #title .tag{color:#e8d29e; font-style:italic; font-size:clamp(15px,1.9vw,20px);
+    margin:8px 0 0; text-align:center; text-shadow:0 2px 8px #000;}
+  #title .titlespacer{flex:1;}
+  #beginbtn{pointer-events:auto; cursor:pointer; position:relative;
+    width:min(340px,80%); font-family:Georgia,serif; color:var(--ink);
     background:linear-gradient(160deg,#f8ecc9,var(--paper2));
-    border:2px solid #a97f3d; border-radius:6px; padding:12px 22px 11px;
-    transform:rotate(-1.4deg); box-shadow:0 14px 36px rgba(0,0,0,.7), inset 0 0 30px rgba(150,105,40,.35);
+    border:2px solid #a97f3d; border-radius:6px; padding:14px 70px 12px 22px;
+    transform:rotate(-1.2deg);
+    box-shadow:0 14px 36px rgba(0,0,0,.7), inset 0 0 30px rgba(150,105,40,.35);
     transition:transform .18s ease;}
-  #ticket:hover{transform:rotate(-.4deg) translateY(-3px);}
-  #ticket:before{content:""; position:absolute; right:86px; top:6px; bottom:6px;
+  #beginbtn:hover{transform:rotate(-.3deg) translateY(-3px);}
+  #beginbtn:before{content:""; position:absolute; right:52px; top:6px; bottom:6px;
     border-left:2px dashed rgba(120,85,35,.6);}
-  #ticket .t1{font-variant:small-caps; font-weight:bold; font-size:calc(21px * var(--ts,1)); letter-spacing:.05em;}
-  #ticket .t2{font-style:italic; color:#5d4423; font-size:calc(14.5px * var(--ts,1)); margin-top:3px; line-height:1.5;}
-  #ticket .stub{position:absolute; right:12px; top:50%; transform:translateY(-50%) rotate(90deg);
-    font-family:'Courier New',monospace; font-weight:bold; font-size:calc(13px * var(--ts,1)); color:#75501b;
-    letter-spacing:.18em;}
-  #ticket .hole{position:absolute; width:17px; height:17px; border-radius:50%; display:none;
+  #beginbtn:after{content:""; position:absolute; right:17px; top:50%;
+    width:17px; height:17px; border-radius:50%; transform:translateY(-50%);
     background:#141a33; box-shadow:inset 0 2px 5px #000, 0 1px 0 rgba(255,248,220,.8);}
-  /* BUILD R15 title composition: one quiet footer row holds the
-     keys and the ledger button, slots sit under it, and the saved
-     line is a short summary, so the ticket is the hero again. */
-  #title .titlefoot{display:flex; align-items:stretch; gap:8px; margin-top:10px;
-    width:min(860px,94%); justify-content:center;}
-  #title .titlefoot .keys{flex:1; margin-top:0; align-self:center;}
-  #title .titlefoot .ledgerbtn{margin-top:0; flex:none;}
-  #title .keys{margin-top:12px; color:rgba(243,227,189,.95); font-style:italic; font-size:calc(14px * var(--ts,1));
-    text-shadow:0 2px 8px #000; text-align:center; line-height:1.55;
-    background:rgba(10,13,32,.62); border:1.5px solid rgba(201,151,63,.55);
-    border-radius:5px; padding:5px 16px;}
-  #title .keys b{font-family:'Courier New',monospace; font-style:normal; color:#ffd98a;}
-  #title .saved{margin-top:5px; max-width:min(860px,94%); text-align:center; line-height:1.35; color:rgba(255,217,138,.92); font-size:calc(12.5px * var(--ts,1)); font-style:italic; text-shadow:0 2px 8px #000; padding:0 10px;}
+  #beginbtn .blab{display:block; font-variant:small-caps; font-weight:bold;
+    font-size:calc(27px * var(--ts,1)); letter-spacing:.04em; line-height:1.1;}
+  #beginbtn .bsub{display:block; font-style:italic; color:#5d4423;
+    font-size:calc(13.5px * var(--ts,1)); margin-top:2px;}
+  #beginbtn.punched{transform:rotate(0deg) scale(.97);}
+  #title .titlelinks{display:flex; gap:34px; margin-top:20px; justify-content:center;}
+  .titlelink{pointer-events:auto; cursor:pointer; background:none; border:none;
+    font-family:Georgia,serif; font-variant:small-caps; font-weight:bold;
+    font-size:calc(16px * var(--ts,1)); letter-spacing:.05em; color:#f3e3bd;
+    text-shadow:0 2px 8px #000; padding:4px 2px;}
+  .titlelink:hover{color:#ffd98a; text-decoration:underline;
+    text-decoration-color:var(--brass2); text-underline-offset:4px;}
   #title .stamp{position:absolute; right:18px; bottom:14px; color:rgba(243,227,189,.65);
     font-family:'Courier New',monospace; font-size:calc(12px * var(--ts,1));}
 
@@ -255,7 +258,6 @@
   #ledger .foot{margin-top:13px; display:flex; justify-content:space-between; align-items:center; gap:12px;}
   #ledger .foot .btns{display:flex; gap:10px; flex:none;}
   .paperbtn.alt{background:linear-gradient(170deg,#f8ecc9,#e8d29e); color:var(--ink);}
-  #title .ledgerbtn{margin-top:9px;}
   #admire{position:absolute; left:50%; bottom:22px; transform:translateX(-50%) rotate(-.6deg);
     z-index:9; display:none; pointer-events:auto; cursor:pointer;
     font-family:Georgia,serif; font-size:calc(16px * var(--ts,1)); font-variant:small-caps; font-weight:bold;
@@ -278,24 +280,12 @@
     color:var(--ink); border:2px solid #b08a45; border-radius:4px; padding:5px 12px;}
   #settings input[type=range]{pointer-events:auto; width:150px; accent-color:#75501b;}
   #settings .volnum{font-family:'Courier New',monospace; font-style:normal; font-weight:bold;}
-  #ticket .variant{padding-right:76px; font-style:italic; color:#7c4a1d; font-size:calc(13.5px * var(--ts,1)); margin-top:5px;}
-  #ticket .townevent{padding-right:76px; font-variant:small-caps; font-weight:bold; color:#7c211c;
-    font-size:calc(13.5px * var(--ts,1)); margin-top:4px; padding-top:4px;
-    border-top:1px dashed rgba(120,85,35,.55); line-height:1.35;}
-  #ticket .townevent span{display:block; font-variant:normal; font-weight:normal;
-    font-style:italic; color:#5d4423; font-size:calc(12.5px * var(--ts,1));}
-  /* BUILD R10 first night hints and the Valley Grand Tour */
-  #onboard{position:absolute; left:50%; bottom:214px; transform:translateX(-50%) rotate(-.5deg) scale(var(--hs,1));
-    transform-origin:bottom center; z-index:7; display:none; align-items:center; gap:10px;
-    background:linear-gradient(165deg,#fff6da,var(--paper2)); border:2px dashed #8a5f22;
-    border-radius:4px; padding:6px 8px 6px 14px; box-shadow:0 5px 16px rgba(0,0,0,.5);
-    font-size:calc(14.5px * var(--ts,1)); font-style:italic; color:#5d4423;
-    max-width:min(520px,72vw); text-align:center; line-height:1.3;}
-  #onboard .key{display:inline-block; font-family:'Courier New',monospace; font-style:normal; font-weight:bold;
-    background:#2b1d12; color:#f3e3bd; border-radius:4px; padding:1px 8px 2px; margin-right:6px;}
-  #onboard button{pointer-events:auto; cursor:pointer; flex:none; font-family:Georgia,serif;
-    font-size:calc(12.5px * var(--ts,1)); font-style:italic; background:transparent; color:#7c4a1d;
-    border:1.5px solid #b08a45; border-radius:3px; padding:3px 9px;}
+  #tonightbox{border:2px solid #a97f3d; border-radius:6px;
+    background:linear-gradient(170deg,#fff6da,#ecd9a6); padding:10px 14px 11px;
+    margin-bottom:6px;}
+  #tonightbox .tnote{font-style:italic; color:#5d4423;
+    font-size:calc(13px * var(--ts,1)); line-height:1.5;}
+  #tonightbox .tnote b{color:var(--ink);}
   body.hud-off #onboard, body.title-mode #onboard, body.paused #onboard,
   body.dialogue-open #onboard{display:none !important;}
   #grandbox{margin-top:11px; border:2px solid #7c211c; border-radius:6px;
@@ -355,11 +345,11 @@
   /* BUILD R7: access, captions, pause, focus, small desktop windows */
   :focus-visible{outline:3px solid var(--amber); outline-offset:2px;
     box-shadow:0 0 0 5px rgba(43,29,18,.85), 0 6px 18px rgba(0,0,0,.55) !important;}
-  button:focus-visible, #ticket:focus-visible{text-decoration:underline;
+  button:focus-visible{text-decoration:underline;
     text-decoration-color:var(--brass2); text-decoration-thickness:2px; text-underline-offset:3px;}
   body.reduced-motion *, body.reduced-motion *:before, body.reduced-motion *:after{
     transition:none !important; animation:none !important;}
-  body.reduced-motion #ticket:hover, body.reduced-motion .choicebtn:hover,
+  body.reduced-motion #beginbtn:hover, body.reduced-motion .choicebtn:hover,
   body.reduced-motion .card:hover:not(:disabled){transform:none;}
   #caption{position:absolute; left:16px; bottom:192px; transform:rotate(-.8deg) scale(var(--hs,1));
     transform-origin:bottom left; z-index:9; pointer-events:none; display:none;
@@ -418,10 +408,6 @@
   #guidepage .bindbox{margin:6px 0 4px;}
   @media (max-width:640px){ .bindgrid{grid-template-columns:1fr;} }
   /* BUILD R19: train name plate, livery stripe, weekly challenge */
-  #ticket .trainplate{padding-right:76px; margin-top:5px; font-variant:small-caps;
-    font-weight:bold; color:#2b1d12; font-size:calc(14px * var(--ts,1));}
-  #ticket .trainplate .stripe{display:block; height:5px; border-radius:2px;
-    margin-top:3px; border:1px solid rgba(43,29,18,.55); background:#d9a441;}
   #trainbox{margin-bottom:11px; border:2px solid #a97f3d; border-radius:6px;
     background:linear-gradient(170deg,#fff6da,#ecd9a6); padding:9px 13px 10px;}
   #trainbox .ttitle{font-variant:small-caps; font-weight:bold;
@@ -507,7 +493,7 @@
     background:linear-gradient(170deg,#fff6da,#ecd9a6); color:var(--ink);
     border:2px solid #b08a45; border-radius:4px; padding:5px 12px;}
   /* BUILD R11 timetable modes, comfort notes, guide page */
-  #ticket .modes{display:flex; gap:6px; margin-top:9px; padding-right:76px; flex-wrap:wrap;}
+  .modes{display:flex; gap:6px; margin-top:9px; flex-wrap:wrap;}
   .modebtn{pointer-events:auto; cursor:pointer; flex:1; min-width:86px; font-family:Georgia,serif;
     font-variant:small-caps; font-weight:bold; font-size:calc(13.5px * var(--ts,1));
     background:linear-gradient(170deg,#fff6da,#ecd9a6); color:#5d4423;
@@ -515,7 +501,7 @@
   .modebtn.on{background:linear-gradient(170deg,#3a2a17,#241806); color:#ffd98a; border-color:#75501b;}
   .modebtn small{display:block; font-variant:normal; font-weight:normal; font-style:italic;
     font-size:calc(10.5px * var(--ts,1)); line-height:1.25;}
-  #modedesc{padding-right:76px; font-style:italic; color:#5d4423;
+  #modedesc{ font-style:italic; color:#5d4423;
     font-size:calc(12.5px * var(--ts,1)); line-height:1.4; margin-top:6px;}
   #purse .comfortnotes{font-size:calc(11px * var(--ts,1)); font-style:italic;
     color:#7c4a1d; margin-top:2px; line-height:1.35; max-width:290px;}
@@ -544,8 +530,6 @@
   #yearbox .ytext{font-style:italic; color:#5d4423; font-size:calc(13px * var(--ts,1)); line-height:1.5; margin:2px 0 4px;}
   #yearbox .ytext b{color:var(--ink);}
   /* BUILD R13 conductor slots, photo plate, valley calendar */
-  #slots{width:min(860px,94%); margin-top:8px; background:rgba(10,13,32,.66);
-    border:1.5px solid rgba(201,151,63,.55); border-radius:6px; padding:6px 10px 7px;}
   .slothead{color:#ffd98a; font-variant:small-caps; font-weight:bold; text-align:center;
     font-size:calc(13px * var(--ts,1)); letter-spacing:.04em;}
   .slotrow{display:flex; gap:7px; margin-top:5px;}
@@ -598,35 +582,15 @@
     font-family:'Courier New',monospace; font-size:calc(9.5px * var(--ts,1)); color:#7c211c;
     border:1.5px dashed rgba(124,33,28,.7); border-radius:3px; padding:0 4px;}
   .calcell.tonight{box-shadow:0 0 0 2px rgba(124,33,28,.55); color:#7c211c;}
-  body.text-largest #title .tag, body.text-largest #title .keys{display:none;}
-  #title #slots .slothead{display:none;}
-  #title #slots{margin-top:7px;}
-  body.text-largest #slots{margin-top:5px; padding-top:4px;}
   body.text-largest .slothead{display:none;}
-  body.text-largest #title .saved{line-height:1.25; margin-top:4px;}
-  /* BUILD R14: largest text heading crop at 1024x640, fixed. Safe
-     centring never crops the top when the ticket stack runs tall,
-     and the heading steps down a size at largest text so heading,
-     ticket, slots and saved line all fit a 640 tall window. */
-  #title{justify-content:safe center;}
-  body.text-largest #title h1{font-size:clamp(34px,calc(6.2vw / var(--ts,1)),72px);}
-  /* the stage caps at 1280x720, so largest text shrinks the stack
-     at every window height, not only short ones */
-  body.text-largest #title{padding:2px 0;}
-  body.text-largest #title h1{font-size:clamp(30px,calc(5.4vw / var(--ts,1)),58px); line-height:.92;}
-  body.text-largest #ticket{padding:5px 18px 4px;}
-  body.text-largest #ticket .t2{line-height:1.3;}
-  body.text-largest #ticket .modes{margin-top:4px;}
-  body.text-largest .modebtn{padding:2px 5px 1px;}
-  body.text-largest #modedesc{margin-top:3px; line-height:1.25;}
-  body.text-largest #ticket .variant{margin-top:3px;}
-  body.text-largest #ticket .townevent{margin-top:2px; padding-top:2px; line-height:1.25;}
-  body.text-largest #title .ledgerbtn{margin-top:4px; padding:5px 16px;}
-  body.text-largest #slots{margin-top:3px; padding:3px 8px 4px;}
-  body.text-largest .slotbtn{padding:2px 6px 1px;}
-  body.text-largest #title .saved{margin-top:3px; padding:2px 12px;
-    font-size:calc(10.5px * var(--ts,1)); line-height:1.22;}
-  body.text-largest #ticket .townevent span{display:none;}
+  /* BUILD R23: largest text keeps the one vibe line and both quiet
+     links; the stack is short enough to fit 1024x640 whole. */
+  body.text-largest #title{padding:3vh 0 4vh;}
+  body.text-largest #title h1{font-size:clamp(34px,calc(5.6vw / var(--ts,1)),60px); line-height:.92;}
+  body.text-largest #title .tag{font-size:calc(13px * var(--ts,1)); margin-top:5px;}
+  body.text-largest #beginbtn{padding:9px 64px 8px 18px;}
+  body.text-largest #beginbtn .blab{font-size:calc(21px * var(--ts,1));}
+  body.text-largest #title .titlelinks{margin-top:13px;}
   /* R19 audit: largest prompt grows up into the toast, lift toast */
   body.text-largest #prompt{bottom:82px;}
   body.text-largest #toast{left:auto; right:16px; max-width:min(420px,34vw);
@@ -666,9 +630,7 @@
   #seedbox .sconfirm.on{display:block;}
   #seedbox .sconfirm button{margin:5px 6px 0 0;}
   @media (max-height:760px){
-    #slots{margin-top:5px; padding:4px 8px 5px;}
     .slotbtn{padding:3px 6px 2px;}
-    #title .keys{margin-top:5px; padding:2px 10px; font-size:calc(11.5px * var(--ts,1));}
   }
   #guidepage .gcols{display:grid; grid-template-columns:1fr 1fr; gap:4px 22px;}
   @media (max-width:1100px){
@@ -695,35 +657,20 @@
     #gauges{gap:8px;}
   }
   @media (max-height:760px){
-    #title .tag{margin:2px 0 8px; font-size:15px;}
-    #title .keys{margin-top:8px; line-height:1.4; padding:3px 12px;
-      font-size:calc(12.5px * var(--ts,1));}
-    #ticket{padding:8px 18px 7px;}
-    #ticket .modes{margin-top:6px;}
+    #title{padding:4vh 0 4vh;}
+    #title .tag{margin-top:4px; font-size:15px;}
     .modebtn{padding:3px 5px 2px;}
-    #modedesc{margin-top:4px; line-height:1.3;}
-    #title .ledgerbtn{margin-top:6px;}
-    #title .saved{margin-top:4px; padding:3px 12px;
-      font-size:calc(11px * var(--ts,1)); line-height:1.28;}
-    #ticket .t2{font-size:calc(13px * var(--ts,1)); line-height:1.35;}
-    #modedesc{font-size:calc(11.5px * var(--ts,1));}
-    #title .keys{font-size:calc(11.5px * var(--ts,1));}
+    #modedesc{margin-top:4px; line-height:1.3; font-size:calc(11.5px * var(--ts,1));}
   }
   @media (max-width:1100px) and (max-height:700px){
     #toast{padding:7px 18px;}
     #toast .big{font-size:calc(21px * var(--ts,1));}
     #toast .small{font-size:calc(12px * var(--ts,1));}
     #title h1{font-size:calc(46px / var(--ts,1));}
-    #title .tag{margin:1px 0 6px; font-size:13px;}
-    #title .saved{font-size:calc(10.5px * var(--ts,1)); line-height:1.25;}
-    #title .keys{margin-top:6px; line-height:1.32; padding:2px 12px;}
-    #ticket{padding:6px 18px 5px;}
-    #ticket .modes{margin-top:6px;}
+    #title .tag{font-size:13px;}
+    #title{padding:3vh 0 4vh;}
     .modebtn{padding:3px 5px 2px;}
     #modedesc{margin-top:4px; line-height:1.3;}
-    #title .ledgerbtn{margin-top:6px;}
-    #title .saved{margin-top:3px;}
-    #title{padding:4px 0;}
   }
 </style>
 </head>
@@ -762,7 +709,7 @@
   <div id="caption" role="status" aria-live="polite"></div>
   <div id="toast" role="status" aria-live="polite"><div class="big"></div><div class="small"></div></div>
 
-  <div class="hud" id="buildstamp">BUILD R22</div>
+  <div class="hud" id="buildstamp">BUILD R23</div>
   <div class="hud" id="hint"></div>
 
   <div id="dialogue" role="dialog" aria-label="Conversation">
@@ -776,27 +723,17 @@
 
   <div class="overlay" id="title">
     <h1>Tickets<i>,</i> Please</h1>
-    <div class="tag" id="titletag">one small night train, three stations, everybody home by morning</div>
-    <div id="ticket" role="button" tabindex="0" aria-label="Punch ticket to start the night">
-      <div class="t1">Valley Night Line</div>
-      <div class="trainplate" id="trainplate">the Valley Night<span class="stripe" id="trainstripe"></span></div>
-      <div class="t2" id="ticketroute">Bramblewick to Fogmere to Starfall<br>conductor on duty, tea car open, punch here to begin</div>
-      <div class="modes" role="group" aria-label="Choose tonight's timetable">
-        <button type="button" class="modebtn" id="mode-cozy" aria-pressed="true">Cozy<small>the valley as it was</small></button>
-        <button type="button" class="modebtn" id="mode-brisk" aria-pressed="false">Brisk<small>tighter dues, richer bonus</small></button>
-        <button type="button" class="modebtn" id="mode-nightmail" aria-pressed="false">Night Mail<small>mail stops, stores tight, pay up</small></button>
-      </div>
-      <div id="modedesc">Cozy timetable: the dues, bonus and stores you know. Choose Brisk or Night Mail for a gentler challenge, change back any night, nothing is locked away.</div>
-      <div class="variant" id="ticketvariant">tonight: first snow on the valley</div>
-      <div class="townevent" id="ticketevent">tonight in the valley: Bramble Fair at Bramblewick</div>
-      <div class="stub">ADMIT ONE</div>
-      <div class="hole" id="hole"></div>
+    <div class="tag" id="titletag">one small night train, everybody home by morning</div>
+    <div class="titlespacer"></div>
+    <button type="button" id="beginbtn">
+      <span class="blab" id="beginlab">Begin the night</span>
+      <span class="bsub" id="beginsub">punch your ticket</span>
+    </button>
+    <div class="titlelinks">
+      <button type="button" class="titlelink" id="titleledger">Ledger and cars (L)</button>
+      <button type="button" class="titlelink" id="titlehowto">How to play</button>
     </div>
-    <div class="titlefoot"><div class="keys" id="titlekeys"></div>
-    <button class="paperbtn ledgerbtn" id="titleledger">Ledger and cars (L)</button></div>
-    <div id="slots" aria-label="Conductor profiles"></div>
-    <div class="saved" id="savedline"></div>
-    <div class="stamp">BUILD R22</div>
+    <div class="stamp">BUILD R23</div>
   </div>
 
   <div class="overlay" id="upgrade" role="dialog" aria-label="Ledger">
@@ -859,7 +796,7 @@
 <div id="printsummary" aria-hidden="true"></div>
 <script>
 'use strict';
-/* Tickets, Please, BUILD R22. Fully 2D, side view, canvas pixel art. */
+/* Tickets, Please, BUILD R23. Fully 2D, side view, canvas pixel art. */
 const W = 480, H = 270;
 const cv = document.getElementById('game');
 let ctx = cv.getContext('2d');
@@ -882,18 +819,16 @@ function dither(x,y,w,h,c,step){ ctx.fillStyle=c; for(let j=0;j<h;j+=step) for(l
    to English, a missing English key shows the key itself. */
 const STRINGS = {
  en:{
-  'meta.title':'Tickets, Please, BUILD R22, a cozy 2D night train',
+  'meta.title':'Tickets, Please, BUILD R23, a cozy 2D night train',
   'hud.comfort':'passenger comfort','hud.word':'word of mouth',
   'hud.stores':'engine stores','hud.coal':'coal','hud.water':'water',
   'hud.sand':'sand','hud.low':'LOW','hud.empty':'EMPTY',
   'hud.throttle':'throttle','hud.brakeOn':'brake on',
   'hud.curveWarn':'! TOO FAST FOR THE CURVE !',
-  'title.ledger':'Ledger and cars (L)',
-  'title.tag3':'one small night train, three stations, everybody home by morning',
-  'title.tag5':'one small night train, five stations, everybody home by morning',
-  'title.route3':'Bramblewick to Fogmere to Starfall<br>Mothlight and Hearthcombe open<br>after your first completed night<br>conductor on duty, tea car open, punch here to begin',
-  'title.route5':'Bramblewick to Fogmere to Starfall<br>then Mothlight and Hearthcombe<br>conductor on duty, tea car open, punch here to begin',
-  'title.ticketAria':'Punch ticket to start the night',
+  'title.ledger':'Ledger and cars (L)','title.howto':'How to play',
+  'title.tag':'one small night train, everybody home by morning',
+  'title.begin':'Begin the night','title.continue':'Continue',
+  'title.beginSub':'punch your ticket',
   'title.modesAria':"Choose tonight's timetable",
   'mode.cozy':'Cozy','mode.cozySmall':'the valley as it was',
   'mode.brisk':'Brisk','mode.briskSmall':'tighter dues, richer bonus',
@@ -919,7 +854,7 @@ const STRINGS = {
   'tab.wardrobe':'Wardrobe','tab.house':'House','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'The conductor journal: stamped milestones, keepsakes, and the second line when the valley calls you a legend.',
-  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R22.',
+  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R23.',
   'ledger.choose.wardrobe':'Your train and the conductor wardrobe: name the train, paint its livery stripe, and dress the conductor. Cosmetic only, no stats, kept per conductor.',
   'ledger.choose.house':'The conductor house at Hearthcombe: cozy home upgrades shown on the named cottage in the dawn scene, plus one small rest bonus choice. Tab turns the ledger page.',
   'ledger.choose.shop':"Spend the night's takings. Cars, engine work and fittings appear on the train at once, labelled. Tab turns the ledger page.",
@@ -936,18 +871,16 @@ const STRINGS = {
   'toast.languageNow':'Language is now {v} ({note}), saved in the ledger'
  },
  fr:{
-  'meta.title':'Tickets, Please, BUILD R22, un petit train de nuit en 2D',
+  'meta.title':'Tickets, Please, BUILD R23, un petit train de nuit en 2D',
   'hud.comfort':'confort des voyageurs','hud.word':'bouche à oreille',
   'hud.stores':'réserves machine','hud.coal':'charbon','hud.water':'eau',
   'hud.sand':'sable','hud.low':'BAS','hud.empty':'VIDE',
   'hud.throttle':'vitesse','hud.brakeOn':'frein',
   'hud.curveWarn':'! TROP VITE, COURBE !',
-  'title.ledger':'Registre et voitures (L)',
-  'title.tag3':"un petit train de nuit, trois gares, maison avant l'aube",
-  'title.tag5':"petit train de nuit, cinq gares, maison avant l'aube",
-  'title.route3':'Bramblewick à Fogmere à Starfall<br>Mothlight et Hearthcombe ouvrent<br>après votre première nuit terminée<br>contrôleur de service, thé ouvert, poinçonnez',
-  'title.route5':'Bramblewick à Fogmere à Starfall<br>puis Mothlight et Hearthcombe<br>contrôleur de service, thé ouvert, poinçonnez',
-  'title.ticketAria':'Poinçonner le billet pour commencer la nuit',
+  'title.ledger':'Registre et voitures (L)','title.howto':'Comment jouer',
+  'title.tag':"un petit train de nuit, maison avant l'aube",
+  'title.begin':'Commencer la nuit','title.continue':'Continuer',
+  'title.beginSub':'poinçonnez votre billet',
   'title.modesAria':"Choisir l'horaire de ce soir",
   'mode.cozy':'Douillet','mode.cozySmall':"la vallée d'autrefois",
   'mode.brisk':'Vif','mode.briskSmall':'serré, prime riche',
@@ -973,7 +906,7 @@ const STRINGS = {
   'tab.wardrobe':'Garde-robe','tab.house':'Maison','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'Le journal du contrôleur : jalons tamponnés, souvenirs, et la deuxième ligne quand la vallée vous dit légende.',
-  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R22.',
+  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R23.',
   'ledger.choose.wardrobe':'Votre train et la garde-robe du contrôleur : nommez le train, peignez sa bande, habillez le contrôleur. Cosmétique seulement, sans stats, par contrôleur.',
   'ledger.choose.house':"La maison du contrôleur à Hearthcombe : améliorations douillettes montrées sur la chaumière nommée à l'aube, plus un petit choix de repos. Tab tourne la page du registre.",
   'ledger.choose.shop':'Dépensez la recette de la nuit. Voitures, machine et équipements apparaissent sur le train aussitôt, étiquetés. Tab tourne la page du registre.',
@@ -1007,6 +940,7 @@ function applyStaticLanguage(){
   set('waterlab','hud.water'); set('sandlab','hud.sand');
   set('coallow','hud.low'); set('waterlow','hud.low'); set('sandlow','hud.empty');
   set('dialtag','hud.curveWarn'); set('titleledger','title.ledger');
+  set('titlehowto','title.howto'); set('titletag','title.tag');
   setHtml('pausehead','pause.head');
   set('pauseresume','pause.resume'); set('pausequit','pause.quit');
   set('soundlab','set.sound'); set('textlab','set.text'); set('hudlab','set.hud');
@@ -1014,17 +948,14 @@ function applyStaticLanguage(){
   set('qualitylab','set.quality'); set('flashlab','set.lightning');
   set('langlab','set.language'); set('admirebtn','ledger.admire');
   set('dmore','dialogue.more'); set('onboarddismiss','onboard.dismiss');
-  const ticket=$('ticket'); if(ticket) ticket.setAttribute('aria-label',t('title.ticketAria'));
-  const modes=document.querySelector('#ticket .modes');
+  const modes=document.querySelector('.modes');
   if(modes) modes.setAttribute('aria-label',t('title.modesAria'));
   for(const id of ['cozy','brisk','nightmail']){
     const b=$('mode-'+id); if(!b) continue;
     b.childNodes[0].textContent=t('mode.'+id);
     const small=b.querySelector('small'); if(small) small.textContent=t('mode.'+id+'Small');
   }
-  if(save && save.routeUnlocked){
-    set('titletag','title.tag5'); setHtml('ticketroute','title.route5');
-  } else { set('titletag','title.tag3'); setHtml('ticketroute','title.route3'); }
+  if(typeof syncTitlePrimary==='function') syncTitlePrimary();
 }
 
 
@@ -1087,7 +1018,7 @@ function conductorPerson(){
     hatColour:hat.colour, face:''};
 }
 /* R19 train name and livery: cosmetic, free, kept per conductor.
-   The name rides a plate on the engine and the title ticket; the
+   The name rides a plate on the engine and every car; the
    stripe runs the length of every car. No stats, ever. */
 const LIVERIES = [
   {id:'brass', name:'Valley Brass', colour:'#d9a441'},
@@ -1389,7 +1320,7 @@ save.onboard = {done: save.onboard.done===true || save.runs>=1};
 if(!['full','gentle'].includes(save.quality)) save.quality = 'full';
 /* R11 save migration: the timetable mode. R1 to R10 saves start Cozy,
    exactly the game they left; Brisk and Night Mail are chosen, never
-   imposed, and can be changed back on the ticket any night. */
+   imposed, and can be changed back any night in How to play. */
 if(!['cozy','brisk','nightmail'].includes(save.timetableMode))
   save.timetableMode = 'cozy';
 /* R13 profile and calendar: older nights stamp retroactively. */
@@ -1555,7 +1486,7 @@ function setInputMode(mode){
   syncControlPrompts();
 }
 function syncControlPrompts(){
-  const hint = $('hint'), tk = $('titlekeys'), pk = $('pausekeys');
+  const hint = $('hint'), pk = $('pausekeys');
   if(hint) hint.innerHTML =
     '<b>'+escHtml(bindLabel('walkLeft'))+'</b>/<b>'+escHtml(bindLabel('walkRight'))+
     '</b> walk the cars &nbsp; <b>'+escHtml(bindLabel('interact'))+'</b> talk, punch, pour<br>' +
@@ -1563,13 +1494,6 @@ function syncControlPrompts(){
     '</b> throttle &nbsp; <b>'+escHtml(bindLabel('brake'))+'</b> brake &nbsp; <b>G</b> town or grand tour &nbsp; <b>Q</b> tend cars<br>' +
     '<b>O</b> stationmaster at a stop &nbsp; <b>M</b> sound &nbsp; <b>-</b>/<b>=</b> volume &nbsp; <b>H</b> hide HUD &nbsp; <b>0</b> photo &nbsp; <b>'+
     escHtml(bindLabel('pause'))+'</b> pause';
-  if(tk) tk.innerHTML =
-    '<b>'+escHtml(bindLabel('walkLeft'))+'</b>/<b>'+escHtml(bindLabel('walkRight'))+
-    '</b> walk &nbsp; <b>'+escHtml(bindLabel('interact'))+'</b> interact &nbsp; <b>'+
-    escHtml(bindLabel('throttleUp'))+'</b>/<b>'+escHtml(bindLabel('throttleDown'))+
-    '</b> throttle &nbsp; <b>'+escHtml(bindLabel('brake'))+'</b> brake &nbsp; <b>'+
-    escHtml(bindLabel('depart'))+'</b> depart &nbsp; <b>'+escHtml(bindLabel('pause'))+
-    '</b> pause &nbsp; <b>V</b> sky &nbsp; <b>T</b> timetable &nbsp; <b>0</b> photo';
   if(pk) pk.innerHTML =
     '<b>'+escHtml(keyLabel(save.keybinds.walkLeft))+'</b>/<b>'+
     escHtml(keyLabel(save.keybinds.walkRight))+'</b> or <b>Left</b>/<b>Right</b> walk &nbsp; <b>'+
@@ -1799,13 +1723,13 @@ function hasCar(id){ return !!save.cars[id]; }
 function extraCars(){ return ['sleeper','dining','observation'].filter(hasCar).length; }
 
 /* ---------------- BUILD R11: timetable modes, weather front, comfort depth
-   Gentle challenge, chosen on the title ticket, persisted, explained in
+   Gentle challenge, chosen in How to play, persisted, explained in
    plain ink. Cozy is the R10 game unchanged. Brisk tightens every due
    a little more as the night goes on and pays a richer time bonus, with
    late penalties to match. Night Mail adds a mail exchange decision at
    every intermediate stop, starts with tighter stores and burns faster,
    and pays more in fares, tips and contracts. No mode locks anything
-   away and the ticket can change it back before any night. */
+   away and How to play can change it back before any night. */
 const TIMETABLES = {
   cozy:{id:'cozy', name:'Cozy', duePer:0, bonus:1, late:1, fare:0, tip:0,
     contract:1, startStores:1, burn:1, forecast:1,
@@ -2616,7 +2540,7 @@ const ROSTER = {
    carriage. Later nights turn through two more carriages of faces,
    Bess, Casper, Delia, Alder and Emrys among them, with Delia and
    Emrys only riding once word of mouth reaches them. A second line
-   never opens on the classic carriage. Shown on the title ticket,
+   never opens on the classic carriage. Named in How to play,
    the forecast and the station noticeboard poster. */
 const ROTATION = {
   1:{
@@ -2694,7 +2618,7 @@ function newFacesTonight(){
 }
 
 /* R9 town events: one per night, rotating through the valley towns.
-   Announced on the title ticket, the forecast and the noticeboard,
+   Announced in How to play, the forecast and the noticeboard,
    dressed on the station itself, with one extra guest drawn aboard
    and a choice with a trade-off when you reach the town. On the
    short first line only the three reachable towns take their turn. */
@@ -7747,9 +7671,11 @@ function arrive(){
 }
 
 function ledgerTotal(){ return save.bank + (G.mode==='end' ? G.coins : 0); }
-function showLedger(from){
+function showLedger(from, openTab){
   $('caption').style.display='none';
   G.ledgerFrom = from || (G.mode==='end' ? 'end' : 'title');
+  G.ledgerDirectReturn = !!(openTab==='guide' && G.ledgerFrom==='title');
+  if(openTab) ledgerTab = openTab;
   if(G.ledgerFrom==='end') ledgerTab = 'cars';
   G.admiring = false; $('admire').style.display='none';
   const total = ledgerTotal();
@@ -7840,7 +7766,9 @@ function showLedger(from){
       (save.routeUnlocked
         ? '<br>The line runs Bramblewick to Hearthcombe, five stations.'
         : '<br>Complete a night to Starfall and the line extends to Mothlight and Hearthcombe.') +
-      '<br>Timetable: <b>'+timetable().name+'</b> (change it on the ticket). '+frontText()+'.' +
+      '<br>Timetable: <b>'+timetable().name+'</b> (change it in How to play, the guide page). '+frontText()+'.' +
+      '<br>Tonight: '+escHtml(tonightLineText()) +
+      (savedSummaryText() ? '<br>'+escHtml(savedSummaryText()) : '') +
       '<br>Word of mouth: reputation <b>'+save.reputation+'</b>, '+repWord()+
       (save.reputation>=ODETTE_REP
         ? '. Madame Odette rides with you now, and pays a patron premium.'
@@ -7979,8 +7907,8 @@ function applyTrainName(value){
   }
   save.trainName = clean; trainDraft = null; persist(); syncSettings();
   trainStatus = clean
-    ? 'The '+clean+' it is. Plates are painted on every car and the ticket.'
-    : 'Back to the Valley Night, plate and ticket both.';
+    ? 'The '+clean+' it is. Plates are painted on every car.'
+    : 'Back to the Valley Night, plates and all.';
   showLedger(G.ledgerFrom); ledgerTab = 'wardrobe'; renderLedgerPage();
   const b = $('train-name-apply'); if(b) b.focus();
 }
@@ -7992,8 +7920,7 @@ function renderWardrobePreview(){
   el.innerHTML = '<div id="trainbox">' +
     '<div class="ttitle">Your Train, the '+escHtml(trainName())+'</div>' +
     '<div class="ttext">Name your train and paint its livery stripe. ' +
-    'The name rides a plate on every car, a larger plate on the engine ' +
-    'and the title ticket, the ' +
+    'The name rides a plate on every car, a larger plate on the engine, the ' +
     'stripe runs every car. Cosmetic only, free to change, kept for ' +
     'this conductor, kept on a second line, and carried in save codes. ' +
     'Now: <b>the '+escHtml(trainName())+'</b>, <b>'+liv.name+'</b> stripe.</div>' +
@@ -8088,7 +8015,7 @@ function nightRecapText(){
     return save.lastRecapText;
   const endStation = STATIONS[routeEnd()].name;
   const lines = [];
-  lines.push('Tickets, Please, BUILD R22');
+  lines.push('Tickets, Please, BUILD R23');
   lines.push('Night recap: '+slotLabel(activeSlot,save)+
     ', night '+Math.max(1,save.runs)+', '+timetable().name+' timetable');
   lines.push('Route: Bramblewick to '+endStation+', '+
@@ -8233,7 +8160,7 @@ function renderRecapBox(){
   });
   $('recap-print').addEventListener('click', ()=>{
     const el2 = $('printsummary');
-    el2.innerHTML = '<h1>Tickets, Please, BUILD R22</h1>' +
+    el2.innerHTML = '<h1>Tickets, Please, BUILD R23</h1>' +
       '<div>'+escHtml(slotLabel(activeSlot,save))+
       ', the conductor journal summary.</div>' +
       '<h2>Night recap</h2><pre>'+escHtml(nightRecapText())+'</pre>' +
@@ -8251,14 +8178,23 @@ function renderGuidePage(){
   const el = $('journalpage');
   const k = a=>'<b>'+escHtml(keyLabel(save.keybinds[a]))+'</b>';
   el.innerHTML = '<div id="guidepage">' +
+    '<div id="tonightbox"><h3>Tonight, and the timetable</h3>' +
+    '<div class="tnote">'+escHtml(tonightLineText())+'</div>' +
+    '<div class="modes" role="group" aria-label="'+escHtml(t('title.modesAria'))+'">' +
+    ['cozy','brisk','nightmail'].map(id=>
+      '<button type="button" class="modebtn'+(save.timetableMode===id?' on':'')+
+      '" id="mode-'+id+'" aria-pressed="'+(save.timetableMode===id)+'">'+
+      escHtml(t('mode.'+id))+'<small>'+escHtml(t('mode.'+id+'Small'))+
+      '</small></button>').join('') +
+    '</div><div id="modedesc">'+escHtml(TIMETABLES[save.timetableMode].desc)+'</div></div>' +
     '<h3>Controls</h3><div class="gcols">' +
     '<div>'+k('walkLeft')+'/'+k('walkRight')+' or <b>Left</b>/<b>Right</b> walk the cars</div><div>'+k('interact')+' or <b>J</b> talk, punch, pour, serve, dim</div>' +
     '<div>'+k('throttleUp')+'/'+k('throttleDown')+' or <b>Up</b>/<b>Down</b> throttle, '+k('brake')+' or <b>B</b> brake</div><div>'+k('depart')+' depart at a stop, <b>1</b> to <b>4</b> choose on a card</div>' +
-    '<div><b>T</b> stores at a station, timetable on the ticket</div><div><b>C</b> contract at Bramblewick, <b>G</b> town or grand tour at its stop</div>' +
+    '<div><b>T</b> stores at a station, timetable above or <b>T</b> on the title</div><div><b>C</b> contract at Bramblewick, <b>G</b> town or grand tour at its stop</div>' +
     '<div><b>Q</b> tend the cars on a leg, <b>N</b> Night Mail exchange at a stop</div><div><b>O</b> stationmaster at a stop, <b>R</b> emergency stores when running low</div>' +
-    '<div><b>L</b> ledger on the ticket and at dawn, <b>Tab</b> turns the page</div><div>'+k('pause')+' or <b>P</b> pause, <b>Esc</b> puts a card down</div>' +
+    '<div><b>L</b> ledger from the title and at dawn, <b>Tab</b> turns the page</div><div>'+k('pause')+' or <b>P</b> pause, <b>Esc</b> puts a card down</div>' +
     '<div><b>V</b> tonight\'s sky, <b>M</b> sound, <b>-</b>/<b>=</b> volume</div><div><b>H</b> hide HUD, <b>F</b> gentler lightning, <b>X</b> dismiss hints</div>' +
-    '<div><b>0</b> or <b>F9</b> photo moment on the ticket or the night</div><div>Any key or click resumes from a photo moment</div>' +
+    '<div><b>0</b> or <b>F9</b> photo moment on the title or the night</div><div>Any key or click resumes from a photo moment</div>' +
     '<div>A key pressed out of its moment says why in plain ink, never silence.</div><div>Arrows and <b>Tab</b> move the brass focus in menus, <b>Enter</b> confirms.</div>' +
     '</div>' +
     '<div id="guidebinds"></div>' +
@@ -8266,11 +8202,11 @@ function renderGuidePage(){
     '<div>A standard gamepad drives the core night: left stick or dpad left and right walk the cars, dpad up and down or stick up and down work the throttle, <b>Pad A</b> interacts and confirms, <b>Pad Y</b> departs, hold <b>Pad B</b> or a trigger to brake, <b>Pad Start</b> pauses. In menus the dpad moves the brass focus and Pad A confirms, Pad B puts a card down. Prompts switch to pad names while the pad is in hand and back to your keys when you type. Priced decision keys like <b>T</b>, <b>C</b>, <b>Q</b> and <b>G</b> stay on the keyboard, and every decision card is clickable. If the browser refuses gamepad access, the keyboard carries on untouched.</div>' +
     '<h3>Offline copy</h3>' +
     '<div>The game is one page plus its recorded sound bundle, with no external requests. Keep <b>index.html</b> and the <b>assets</b> folder together and it runs from a file on disk, offline, exactly as it does here. Progress still saves in the browser you open it with.</div>' +
-    '<h3>Timetables, chosen on the ticket</h3>' +
+    '<h3>Timetables, chosen above</h3>' +
     '<div><b>Cozy</b> is the valley as it was: dues, bonus and stores unchanged, comfort can reach 100 by looking after people.</div>' +
     '<div><b>Brisk</b> tightens dues 4 minutes more at every station, early bonus and late penalties pay half as much again, fares +1.</div>' +
     '<div><b>Night Mail</b> adds a mail exchange decision at every stop between, stores start tighter and burn faster, dues tighten 2 minutes more each station, fares +3, tips +2, contracts +20 percent.</div>' +
-    '<div>Change timetable on the title ticket before any night. Nothing is locked away in any mode.</div>' +
+    '<div>Change timetable at the top of this page before any night, or press <b>T</b> on the title. Your last choice is kept for this conductor. Nothing is locked away in any mode.</div>' +
     '<h3>Weather front and comfort</h3>' +
     '<div>One front crosses the valley each night over two legs, named in the forecast as it moves, so stores and speed can be planned. On Brisk and Night Mail its first leg carries a second hazard, a squall decision.</div>' +
     '<div>On Brisk and Night Mail two cars per leg carry a pinned note, a cold sleeper or a noisy dining car. Each untended note caps comfort 4 points lower; press <b>Q</b> and tend it for coins or minutes to lift the cap. Cozy has no notes and no cap.</div>' +
@@ -8278,10 +8214,11 @@ function renderGuidePage(){
     '<div>Watch the near field as you run: a farmhouse wave, a deer at the fence, children racing the bridge, the signal box keeper with his lamp. Purely for the pleasure of it, captioned once each, still under reduced motion.</div>' +
     '<div>Settled passengers who know each other fall into conversation in bubbles over their seats. Listening is free; now and then, if you are near, joining in is one small choice.</div>' +
     '<h3>Conductors and the valley calendar</h3>' +
-    '<div>Three independent conductor profiles live on the title ticket and at the top of the journal. Coins, cars, journal, settings and calendar are separate for each. Switching, starting and deleting always confirm first; rename the conductor on duty beside their card. Your old save is conductor one, untouched.</div>' +
+    '<div>Three independent conductor profiles live at the top of the journal. Coins, cars, journal, settings and calendar are separate for each. Switching, starting and deleting always confirm first; rename the conductor on duty beside their card. Your old save is conductor one, untouched.</div>' +
+    '<div><button type="button" class="paperbtn alt" id="guide-conductors">Conductors: switch, rename or delete</button></div>' +
     '<div>The valley year is twelve nights, three to a season: winter snow, spring rain, summer dark, autumn harvest moon. The season colours the auto sky, turns the town event, guest and faces, and stamps the journal calendar as nights come home. Cosmetic and flavour only; <b>V</b> pins a favourite sky any time.</div>' +
     '<h3>Night seed and save codes</h3>' +
-    '<div>In the journal, under the conductors, a <b>night seed</b> can be set for this conductor. The same seed rides the same night again: same weather front, carriage of faces, town event, contract, comfort notes and season sky. It is printed on the ticket, so a bug report can name it. Clear it and the valley rotation decides, as before. A pinned sky, reputation gates and the unlocked route still apply, and the calendar still stamps the real night.</div>' +
+    '<div>In the journal, under the conductors, a <b>night seed</b> can be set for this conductor. The same seed rides the same night again: same weather front, carriage of faces, town event, contract, comfort notes and season sky. It is named at the top of this page, so a bug report can name it. Clear it and the valley rotation decides, as before. A pinned sky, reputation gates and the unlocked route still apply, and the calendar still stamps the real night.</div>' +
     '<div>Also in the journal, a <b>save code</b> carries any conductor in copyable text, no account and no external requests. Export a conductor, keep the code somewhere safe, then import it into any conductor slot. Importing checks the code first, asks before overwriting, keeps the replaced save aside, and switches to that conductor. A mistyped code is refused and nothing changes.</div>' +
     '<h3>Second year and the conductor house, BUILD R21</h3>' +
     '<div>The valley year is twelve nights. From <b>year two</b> (after night 12) every town runs the <b>second year variant</b> of its event, Bramble Fair rematch, lantern parade, comet return, lead moth and your chair at the hearth supper, with the same guest a year on and new priced choices. Returning passengers greet you with where their story went over the year. The journal holds a <b>year page</b> with the year standing, the variants and the arcs met. A night seed still picks which event and faces ride; the year itself is your real year.</div>' +
@@ -8292,7 +8229,7 @@ function renderGuidePage(){
     '<div>Every system was walked end to end: every guide key answers in its moment and explains itself out of it, every ledger page and button was pressed, and the Maren mail bonuses and Ivo lantern burn and curve call were measured in motion. Favour dialogue ducks the ambient sound deeper, a town perk unlocks with a soft chime, and a new weekly best earns a gentle fanfare. No stationmaster voices; the platform keeps its quiet. Every car now carries the train name plate in the livery frame, and each stationmaster wears a small town badge in their dialogue portrait.</div>' +
     '<h3>Town perks, your train and the weekly challenge, BUILD R19</h3>' +
     '<div>Repeat favours deepen each town. At <b>three favours</b> in a town its stationmaster unlocks a small town perk for good, named on their platform plate: Agnes <b>Jam Tin Prices</b> (station stores 10 percent less), Ivo <b>Lantern Forecast</b> (front legs burn less, curves called earlier), Celeste <b>Star Chart Calm</b> (comfort rises 3 at every arrival, comfort notes cap 3 not 4), Maren <b>Paper Wing Post</b> (mail exchanges pay 2 more, terminus mail 4 more, a mail contract 5 more) and Odell <b>Hearth Dawn</b> (8 coins at dawn). Talk with <b>O</b> to see your count toward each perk. Tallies and perks persist per conductor and ride in save codes.</div>' +
-    '<div>On the ledger <b>Wardrobe</b> page, name your train and paint its livery stripe: six stripe colours, free to change, cosmetic only. The name rides a two line plate on every car, a larger plate on the engine and the title ticket, the stripe runs every car skirt and roofline, and both are kept per conductor and carried in save codes.</div>' +
+    '<div>On the ledger <b>Wardrobe</b> page, name your train and paint its livery stripe: six stripe colours, free to change, cosmetic only. The name rides a two line plate on every car, a larger plate on the engine, the stripe runs every car skirt and roofline, and both are kept per conductor and carried in save codes.</div>' +
     '<div>The journal seed box shows this week <b>weekly challenge seed</b>, worked out from the calendar week on this machine, no server and nothing external. One click applies it as tonight seed; bring that seed home to dawn and your best result for that seed, coins and comfort, is kept in the journal for this conductor. Past weeks stay listed. Clear the seed any time for the valley rotation.</div>' +
     '<h3>Stationmasters, wardrobe and the night recap</h3>' +
     '<div>Every town has its stationmaster on the platform, name plate and lamp: Agnes at Bramblewick, Ivo at Fogmere, Celeste at Starfall, Maren at Mothlight and Odell at Hearthcombe. Press <b>O</b> at a stop to talk. Once word of mouth reaches their gate, reputation 2, 4, 7, 10 and 13 along the line, each offers one small favour a night: a priced choice of minutes against coins, comfort or stores, never a chore, and declining costs nothing. The first favour in each town raises reputation by one. At Hearthcombe the dawn ledger waits while the Odell favour is on offer; press L whenever you are ready for it. There is no sixth station; the five towns simply know you better.</div>' +
@@ -8302,11 +8239,21 @@ function renderGuidePage(){
     '<div>The music box plays a gentle original motif for tonight\'s season, winter, spring, summer or autumn, written for this game. It ducks under conversation, deeper under a stationmaster favour, follows <b>M</b> mute and the volume keys, and is captioned when a motif begins.</div>' +
     '<div>If the recorded beds cannot load, the synthesis mix carries the night alone. If browser saving is unavailable, as in a private window, the night still runs for this session and a save code from the journal keeps a conductor safe.</div>' +
     '<h3>Credits and sources</h3>' +
-    '<div>Tickets, Please, <b>BUILD R22</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
+    '<div>Tickets, Please, <b>BUILD R23</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
     '<div>Recorded sound beds are public domain and CC0 recordings from Wikimedia Commons, trimmed and looped: country night crickets, rain, rain and thunder, a Bremerhaven fog signal, hearth crackle, a tea pour, church bells, pass wind, a departing train bed and dawn birds. Full per file provenance, authors and licences are kept in <b>assets/SOURCES.md</b> with the game. Synthesis cues, rail clacks, punch, bell, coin and music box, are written for this game. No copyrighted music.</div>' +
-    '<div>Desktop only. Progress saves in your browser; R1 to R21 saves load and migrate as conductor one, starting Cozy.</div>' +
+    '<div>Desktop only. Progress saves in your browser; R1 to R22 saves load and migrate as conductor one, keeping their timetable.</div>' +
     '</div>';
   renderBindBox('guidebinds','guide');
+  for(const id of ['cozy','brisk','nightmail']){
+    const b = $('mode-'+id);
+    if(b) b.addEventListener('click', ()=>setTimetableMode(id));
+  }
+  const gc = $('guide-conductors');
+  if(gc) gc.addEventListener('click', ()=>{
+    ledgerTab = 'journal'; prestigeConfirm = false; renderLedgerPage();
+    const first = $('ledger-slot-'+activeSlot) || $('tab-journal');
+    if(first) first.focus();
+  });
 }
 function renderJournalPage(){
   const journal = $('journalpage');
@@ -8431,7 +8378,7 @@ function renderJournalPage(){
     html += '<div class="ptitle">The Second Line</div>';
   if(eligible && G.ledgerFrom!=='title'){
     html += '<div class="ptext">The valley calls you <b>legend</b> and the train is complete. '+
-      'Finish tonight, then open the journal from the ticket ledger to start a second line.</div>';
+      'Finish tonight, then open the journal from the title ledger to start a second line.</div>';
   } else if(eligible){
     html += '<div class="ptext">The valley calls you <b>legend of the valley</b> and the train is complete, '+
       'so the company offers you a <b>second line</b>: hand this train over and start again small. '+
@@ -8603,35 +8550,7 @@ function syncSettings(){
     t('set.language')+': '+l.language+', '+t('lang.partialNote'));
   syncControlPrompts();
   syncTimetableButtons();
-  const plate = $('trainplate');
-  if(plate){
-    plate.childNodes[0].textContent = 'the '+trainName();
-    $('trainstripe').style.background = liveryItem(save.livery).colour;
-    plate.setAttribute('aria-label', 'Your train, the '+trainName()+
-      ', '+liveryItem(save.livery).name+' livery stripe');
-  }
-  $('ticketvariant').textContent = (nightSeed()
-      ? tonightCalendarInfo().seasonName+' night, seed '+nightSeed()+
-        (isWeeklySeed(nightSeed()) ? ', weekly challenge' : '')+'; '
-      : calendarInfo().label+'; ') +
-    VARIANTS[effectiveVariant()].line.replace('tonight: ','') +
-    (save.nightVariant==='auto' ? ' (V to choose a sky)' : ' (sky pinned, V to change)');
-  if(G && G.townEvent){
-    const faces = newFacesTonight();
-    if(save.grandTour.state==='accepted' || grandTourActive()){
-      $('ticketevent').innerHTML = 'tonight: the Valley Grand Tour' +
-        '<span>every town celebrating, a choice at every platform, dawn ceremony at Hearthcombe</span>';
-    } else if(grandTourEligible() && save.grandTour.state!=='declined'){
-      $('ticketevent').innerHTML = 'the towns offer you the Valley Grand Tour' +
-        '<span>legend and a mostly stamped journal: accept it in the ledger journal, or ride an ordinary night. Tonight: '+
-        G.townEvent.name+' at '+STATIONS[G.townEvent.station].name+'</span>';
-    } else
-    $('ticketevent').innerHTML = 'tonight in the valley: '+G.townEvent.name+
-      ' at '+STATIONS[G.townEvent.station].name+
-      '<span>'+G.townEvent.announce+
-      (faces.length ? '. New faces aboard: '+faces.join(', ')+'.'
-                    : '. Old friends aboard tonight.')+'</span>';
-  }
+  syncTitlePrimary();
 }
 function syncTimetableButtons(){
   for(const id of ['cozy','brisk','nightmail']){
@@ -8640,23 +8559,31 @@ function syncTimetableButtons(){
     b.className = 'modebtn'+(save.timetableMode===id ? ' on' : '');
     b.setAttribute('aria-pressed', save.timetableMode===id ? 'true' : 'false');
   }
-  $('modedesc').textContent = TIMETABLES[save.timetableMode].desc;
+  const md = $('modedesc');
+  if(md) md.textContent = TIMETABLES[save.timetableMode].desc;
 }
 function setTimetableMode(id){
   if(!TIMETABLES[id]) return;
   save.timetableMode = id; persist();
   AudioSys.init(); AudioSys.punch();
   if(G && G.mode==='title'){
-    const admiring = G.admiring;
+    const admiring = G.admiring, direct = G.ledgerDirectReturn;
     newRun(); G.mode='title'; G.admiring = admiring; G.ledgerFrom = 'title';
+    G.ledgerDirectReturn = direct;
   }
   syncSettings();
-  /* hand focus back to the ticket so Enter punches it and starts */
-  const tk = $('ticket'); if(tk && G && G.mode==='title') tk.focus();
+  /* in the guide, repaint tonight for the new mode and keep focus
+     on the button just pressed */
+  if($('upgrade').style.display==='flex' && ledgerTab==='guide'){
+    renderGuidePage();
+    const b = $('mode-'+id); if(b) b.focus();
+  }
 }
 function cycleTimetableMode(){
   const order = ['cozy','brisk','nightmail'];
   setTimetableMode(order[(order.indexOf(save.timetableMode)+1)%order.length]);
+  toast('Timetable: '+timetable().name,
+    'kept for this conductor, change it any night in How to play', 2.2);
 }
 function cycleVariant(){
   const order = ['auto','snow','spring','summer','harvest'];
@@ -8664,8 +8591,7 @@ function cycleVariant(){
   persist();
   if(G.mode==='title' || G.mode==='end') G.variant = effectiveVariant();
   syncSettings();
-  if(G.mode!=='title')
-    toast('Next sky: '+variantLabel(), VARIANTS[effectiveVariant()].line.replace('tonight: ',''), 2.2);
+  toast('Next sky: '+variantLabel(), VARIANTS[effectiveVariant()].line.replace('tonight: ',''), 2.2);
 }
 /* R13 profiles: confirm first, safe focus, Esc cancels. A switch
    reloads, so nothing leaks between conductors. */
@@ -8756,7 +8682,7 @@ function renderSlotsInto(el, from){
   if(conf) conf.addEventListener('click', executeSlotPending);
 }
 function renderSlots(){
-  renderSlotsInto($('slots'), 'title');
+  /* R23: conductor slots live in the journal only, off the title */
   renderSlotsInto($('ledgerslots'), 'ledger');
 }
 function writeSlotMeta(n){
@@ -8907,7 +8833,7 @@ function applySeedValue(value){
   refreshTonightForSeed();
   seedStatus = clean
     ? 'Seed '+clean+' set for '+slotLabel(activeSlot,save)+
-      '. It is printed on the ticket and rides the same night again'+
+      '. It is named in How to play and rides the same night again'+
       (G && G.ledgerFrom==='end' ? ' from tomorrow.' : ' tonight.')
     : 'Seed cleared. The valley rotation decides tonight, as before.';
   renderSeedBox();
@@ -8922,7 +8848,7 @@ function renderSeedBox(){
   let html = '<div class="stitle">Night Seed and Save Codes</div>' +
     '<div class="stext">A seed rides the same night again: same weather ' +
     'front, faces, town event, contract, comfort notes and season sky, ' +
-    'printed on the ticket for bug reports. Optional, kept per conductor, ' +
+    'named in How to play for bug reports. Optional, kept per conductor, ' +
     'clear it for the valley rotation. ' +
     (seed ? 'Tonight rides seed <b>'+escHtml(seed)+'</b>.'
           : 'No seed set, the valley decides.') + '</div>' +
@@ -9160,6 +9086,11 @@ function switchSlotInSession(n){
 function closeLedger(){
   bindListening = null;
   $('upgrade').style.display='none';
+  if(G.ledgerFrom==='title' && G.mode==='title' && G.ledgerDirectReturn){
+    G.ledgerDirectReturn = false;
+    toTitle();
+    return;
+  }
   if(G.ledgerFrom==='title' && G.mode==='title'){
     /* admire the train with its new car before going back to the ticket */
     G.admiring = true;
@@ -9882,14 +9813,23 @@ function syncHUD(){
 
 /* ---------------- input and flow ---------------- */
 
-function toTitle(){
-  newRun();
-  G.mode='title';
-  document.body.classList.add('title-mode');
-  $('title').style.display='flex';
-  $('upgrade').style.display='none';
-  $('admire').style.display='none';
-  hideDialogue();
+/* R23 title helpers. The first screen is title, one vibe line, the
+   train, Begin or Continue, and two quiet links. The saved summary,
+   tonight details, timetable choice, controls and conductor slots
+   all live behind those links, in the ledger and guide. */
+function hasSaveProgress(){
+  return !!(save.runs || save.bank || save.reputation || save.routeUnlocked ||
+    save.profileName || save.trainName ||
+    Object.values(save.cars||{}).some(Boolean) || (save.upgrades||[]).length ||
+    Object.keys(save.journal||{}).length);
+}
+function syncTitlePrimary(){
+  const lab = $('beginlab'), sub = $('beginsub');
+  if(!lab || !save) return;
+  lab.textContent = t(hasSaveProgress() ? 'title.continue' : 'title.begin');
+  if(sub) sub.textContent = t('title.beginSub');
+}
+function savedSummaryText(){
   const bits=[];
   if(save.bank) bits.push(save.bank+' coins');
   const carN = CAR_SHOP.filter(c=>hasCar(c.id)).length;
@@ -9908,29 +9848,62 @@ function toTitle(){
     bits.push('the Valley Grand Tour waits in the journal');
   if(save.grandTour.tours) bits.push('grand tour ridden '+save.grandTour.tours+
     (save.grandTour.tours===1?' time':' times'));
-  if(save.textSize>=3) bits.splice(3, Math.max(0,bits.length-4));
   if(!storageOK) bits.push('saving unavailable here, this session only, a save code in the journal keeps this conductor');
-  $('savedline').textContent = (saveRecovered
+  return (saveRecovered
     ? 'this conductor save could not be read, a copy is kept aside and this profile starts clean. Other conductors are untouched. ' : '')
     + (slotMetaRecovered ? 'the conductor list could not be read, conductor one is on duty. ' : '')
     + (bits.length ? 'saved: '+bits.join(', ') : '');
-  if(save.routeUnlocked){
-    $('titletag').textContent = t('title.tag5');
-    $('ticketroute').innerHTML = t('title.route5');
-  } else {
-    $('titletag').textContent = t('title.tag3');
-    $('ticketroute').innerHTML = t('title.route3');
+}
+function tonightLineText(){
+  const route = save.routeUnlocked
+    ? 'Bramblewick to Fogmere to Starfall, then Mothlight and Hearthcombe'
+    : 'Bramblewick to Fogmere to Starfall; Mothlight and Hearthcombe open after your first completed night';
+  const sky = (nightSeed()
+      ? tonightCalendarInfo().seasonName+' night, seed '+nightSeed()+
+        (isWeeklySeed(nightSeed()) ? ', weekly challenge' : '')+'; '
+      : calendarInfo().label+'; ') +
+    VARIANTS[effectiveVariant()].line.replace('tonight: ','') +
+    (save.nightVariant==='auto' ? ' (V to choose a sky)' : ' (sky pinned, V to change)');
+  let event = '';
+  if(G && G.townEvent){
+    const faces = newFacesTonight();
+    if(save.grandTour.state==='accepted' || grandTourActive())
+      event = ' Tonight: the Valley Grand Tour, every town celebrating, a choice at every platform, dawn ceremony at Hearthcombe.';
+    else if(grandTourEligible() && save.grandTour.state!=='declined')
+      event = ' The towns offer you the Valley Grand Tour: accept it in the ledger journal, or ride an ordinary night. Tonight: '+
+        G.townEvent.name+' at '+STATIONS[G.townEvent.station].name+'.';
+    else
+      event = ' Tonight in the valley: '+G.townEvent.name+' at '+
+        STATIONS[G.townEvent.station].name+', '+G.townEvent.announce+
+        (faces.length ? '. New faces aboard: '+faces.join(', ')+'.'
+                      : '. Old friends aboard tonight.');
   }
+  return route+'. '+sky+'.'+event;
+}
+function toTitle(){
+  newRun();
+  G.mode='title';
+  document.body.classList.add('title-mode');
+  $('title').style.display='flex';
+  $('upgrade').style.display='none';
+  $('admire').style.display='none';
+  hideDialogue();
   G.boughtThisRun = null;
   syncSettings();
+  const begin = $('beginbtn');
+  if(begin) begin.focus();
 }
+let startingRun = false;
 function startRun(){
+  if(startingRun || (G && G.mode!=='title')) return;
+  startingRun = true;
   AudioSys.init();
   AudioSys.punch();
-  const hole = $('hole');
-  hole.style.display='block'; hole.style.left='62%'; hole.style.top='38%';
+  const begin = $('beginbtn');
+  if(begin) begin.classList.add('punched');
   setTimeout(()=>{
-    hole.style.display='none';
+    startingRun = false;
+    if(begin) begin.classList.remove('punched');
     $('title').style.display='none';
     $('admire').style.display='none';
     document.body.classList.remove('title-mode');
@@ -9943,11 +9916,10 @@ function startRun(){
     AudioSys.bell();
   }, 420);
 }
-$('ticket').addEventListener('click', startRun);
-for(const id of ['cozy','brisk','nightmail'])
-  $('mode-'+id).addEventListener('click', e=>{ e.stopPropagation(); setTimetableMode(id); });
+$('beginbtn').addEventListener('click', startRun);
 $('onboarddismiss').addEventListener('click', dismissOnboard);
-$('titleledger').addEventListener('click', e=>{ e.stopPropagation(); AudioSys.init(); showLedger('title'); });
+$('titleledger').addEventListener('click', e=>{ e.stopPropagation(); AudioSys.init(); showLedger('title','cars'); });
+$('titlehowto').addEventListener('click', e=>{ e.stopPropagation(); AudioSys.init(); showLedger('title','guide'); });
 $('admirebtn').addEventListener('click', closeLedger);
 $('admire').addEventListener('click', ()=>{ G.admiring=false; $('admire').style.display='none'; toTitle(); });
 $('variantbtn').addEventListener('click', ()=>{ AudioSys.init(); cycleVariant(); });
@@ -10029,7 +10001,6 @@ function padThrottle(dir){
 function padActivateFocused(){
   const ae = document.activeElement;
   if(ae && ae.offsetParent!==null && ae.tagName==='BUTTON'){ ae.click(); return true; }
-  if(ae && ae.id==='ticket'){ startRun(); return true; }
   return false;
 }
 function padPress(i){
@@ -10195,10 +10166,15 @@ window.addEventListener('keydown', e=>{
   const ae = document.activeElement;
   const inMenu = paused || $('upgrade').style.display==='flex' ||
     (G.dialogue && G.dialogue.choice) || G.mode==='title';
-  if(inMenu && ae && ae.offsetParent!==null && (ae.tagName==='BUTTON' || ae.id==='ticket') &&
+  if(inMenu && ae && ae.offsetParent!==null && ae.tagName==='BUTTON' &&
      (e.code==='Enter' || e.code==='Space')){
     e.preventDefault();
-    if(ae.id==='ticket') startRun(); else ae.click();
+    ae.click();
+    return;
+  }
+  if(G.mode==='title' && $('upgrade').style.display!=='flex' && e.code==='Tab'){
+    e.preventDefault();
+    moveMenuFocus(e.shiftKey ? -1 : 1);
     return;
   }
   if(inMenu && (e.code==='ArrowDown' || e.code==='ArrowUp')){
@@ -10251,13 +10227,15 @@ window.addEventListener('keydown', e=>{
       importPending=null; codeStatus='Import put down. Nothing changed.';
       renderSeedBox(); return; }
     if(e.code==='Escape' && slotPending){ slotPending=null; renderSlots(); return; }
-    if(e.code==='Enter' || e.code==='Escape' || e.code==='KeyL') closeLedger();
+    if(e.code==='Enter' || e.code==='Escape' || e.code==='KeyL'){
+      e.preventDefault(); closeLedger(); }
     return;
   }
   if(G.mode==='title'){
     if(e.code==='Escape' && slotPending){ slotPending=null; renderSlots(); return; }
     if(G.admiring){
       if(e.code==='Enter' || isAction(e.code,'depart')){
+        e.preventDefault();
         G.admiring=false; $('admire').style.display='none'; toTitle(); }
       if(e.code==='KeyL'){ AudioSys.init(); showLedger('title'); }
       if(e.code==='KeyH') document.body.classList.toggle('hud-off');
@@ -10277,7 +10255,7 @@ window.addEventListener('keydown', e=>{
       AudioSys.setVolume(save.volume + (e.code==='Equal' ? 0.1 : -0.1));
       toast('Volume '+Math.round(save.volume*100),'',1.2);
     }
-    /* R20 audit: guide keys answer on the ticket too, never silently */
+    /* R20 audit: guide keys answer on the title too, never silently */
     if(e.code==='KeyH'){
       document.body.classList.toggle('hud-off');
       toast(document.body.classList.contains('hud-off')
@@ -10328,7 +10306,7 @@ window.addEventListener('keydown', e=>{
   }
   if(e.code==='KeyV'){
     toast('Tonight is a '+VARIANTS[G.variant].name+' night',
-      'choose the next sky on the ticket or in the ledger', 2.2);
+      'choose the next sky on the title or in the ledger', 2.2);
     return;
   }
   if(e.code==='KeyH'){
@@ -10403,7 +10381,7 @@ window.addEventListener('keydown', e=>{
   }
   if(e.code==='KeyL' && !G.dialogue && G.mode!=='end'){
     toast('The ledger waits between nights',
-      'L opens it on the ticket and at dawn; Esc pauses tonight',2.4);
+      'L opens it from the title and at dawn; Esc pauses tonight',2.4);
     return;
   }
   if(['Digit1','Digit2','Digit3','Digit4'].includes(e.code) && !G.dialogue){
@@ -10454,8 +10432,13 @@ toTitle();
 let lastTs = performance.now(), fpsAcc=0, fpsN=0, fpsShown=60, worstFrame=0;
 let workMs=0, workN=0, workWorst=0, workWindow=0, workWindowN=0;
 window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.level(),
-  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R22',
+  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R23',
   settings:()=>settingsLabels(), paused:()=>paused,
+  title:()=>({begin:document.getElementById('beginlab').textContent,
+    links:[...document.querySelectorAll('#title button')]
+      .filter(b=>b.offsetParent!==null).map(b=>b.textContent.trim()),
+    tag:document.getElementById('titletag').textContent,
+    hasSave:hasSaveProgress()}),
   lang:()=>({id:langId(), saved:save.lang, name:t('lang.name'),
     htmlLang:document.documentElement.lang,
     enKeys:Object.keys(STRINGS.en).length,
@@ -10481,8 +10464,7 @@ window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.leve
   train:()=>({name:trainName(), savedName:save.trainName,
     livery:save.livery, liveryName:liveryItem(save.livery).name,
     colour:liveryItem(save.livery).colour,
-    plate:document.getElementById('trainplate')
-      ? document.getElementById('trainplate').textContent : '',
+    plate:'the '+trainName(),
     catalogue:LIVERIES.map(l=>({id:l.id,name:l.name,colour:l.colour}))}),
   weekly:(when)=>{ const wk = weeklyChallenge(when);
     return Object.assign({}, wk, {applied:nightSeed()===wk.seed,
@@ -10599,7 +10581,7 @@ window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.leve
     comfortCeiling:comfortCeiling()}),
   seed:()=>({seed:nightSeed(), index:tonightIndex(),
     season:tonightCalendarInfo().seasonName,
-    ticketSeed:document.getElementById('ticketvariant').textContent}),
+    ticketSeed:tonightLineText()}),
   saveCode:()=>({exportFor:n=>exportCodeFor(n),
     parse:t=>{ const r = parseSaveCode(t);
       return r.error ? {error:r.error}
@@ -10652,7 +10634,7 @@ window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.leve
     timetables:Object.keys(TIMETABLES), seasons:SEASONS.map(x=>x.id)}),
   saveBytes:()=>{ try{ return (store.get(SAVE_KEY)||'').length; }catch(e){ return -1; } },
   storage:()=>({ok:storageOK, active:activeSlot,
-    savedLine:document.getElementById('savedline').textContent}),
+    savedLine:savedSummaryText()}),
   portraits:()=>Object.keys(PEOPLE).map(id=>({id, name:PEOPLE[id].name,
     face:PEOPLE[id].face||'', hat:PEOPLE[id].hat})),
   portraitFor:id=>{ if(!PEOPLE[id]) return false;

@@ -1,8 +1,35 @@
 # Tickets, Please, changelog
 
 One small night train, built in numbered rounds. Every round keeps
-older saves working: R1 to R21 saves load and migrate in place.
+older saves working: R1 to R22 saves load and migrate in place.
 Desktop only, fully 2D, side view, no external requests.
+
+## BUILD R23, one quiet title screen
+
+- Matt verdict on the deployed R22 starting screen: incredibly
+  confusing and overwhelming. This round is the title fix only, on
+  the R22 base. The first screen now shows only the game title, one
+  line of vibe, the train art breathing behind, one obvious primary
+  action (Begin the night, or Continue when this conductor has
+  progress), and two quiet secondary links: Ledger and cars, and
+  How to play. The build stamp stays in the corner.
+- Moved, nothing deleted: the Cozy, Brisk and Night Mail choice,
+  tonight route and unlock explanation, season, sky, town event and
+  seed sit at the top of How to play (the ledger Guide page), above
+  the controls; T on the title still cycles the timetable with a
+  toast. Conductor save slots with rename and delete live at the
+  top of the ledger Journal, with a Conductors link in How to play.
+  The saved summary and its recovery and storage warnings are in
+  the ledger summary. Ledger and cars opens the Cars page; closing
+  How to play returns straight to the title.
+- Keyboard: Enter or Space begins, focus starts on Begin and stays
+  visible, Tab order is Begin, Ledger and cars, How to play.
+  Largest text at 1024x640 keeps the vibe line and both links and
+  fits without overlap or scroll, French included.
+- Saves compatible: R1 to R22 saves load unchanged and keep their
+  current timetable as the preselected default. Save codes stay
+  TP14. A cancelled partial R23 (wider French tranche, trailer
+  audio, fuzz hunt) is parked and is not in this build.
 
 ## BUILD R22, trailer, language and final polish
 

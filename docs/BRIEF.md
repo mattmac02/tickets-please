@@ -77,18 +77,18 @@ written. Where the game stands now:
   profiles, the twelve night calendar, photo moments, night seed
   and save codes, seasonal music box motifs, and resilience for
   blocked audio, storage and WebAudio.
-- R23 French tranche, trailer audio and fuzz: French widened to
-  ledger card kinds, prices and aria labels, wardrobe and house
-  heads, journal and guide headings, timetable descriptions and
-  reputation words, 166 keys each language, English identical,
-  still labelled partial; trailer audio muxed from the shipped
-  recorded beds and original winter music box motif with burned
-  and sidecar captions, loudness measured; Steam achievements
-  drafted in docs/STORE.md mapped from the eight journal stamps,
-  nothing uploaded; 20 seeded fuzz nights with randomised
-  decisions asserting no softlock, economy bounds and valid saves.
-  No sixth station built. Docs, dist and zip rebuilt for R23.
-  Save codes stay TP14, R1 to R22 saves load unchanged.
+- R23 one quiet title screen: Matt called the deployed R22
+  starting screen incredibly confusing and overwhelming, so this
+  round is the title fix only on the R22 base. First screen shows
+  title, one vibe line, the breathing train, Begin or Continue,
+  and two quiet links (Ledger and cars, How to play). Timetable
+  choice, tonight route, season, event and seed moved to the top
+  of How to play; conductor slots stay in the journal behind a
+  Conductors link there; saved summary in the ledger. Existing
+  saves keep their mode. A cancelled partial R23 (French tranche,
+  trailer audio, fuzz) is parked, not in this build. Docs, dist
+  and zip rebuilt for R23. Save codes stay TP14, R1 to R22 saves
+  load unchanged.
 - R22 trailer, language and final polish: a 30 second in-game
   trailer capture script with frames, contact sheet and shot list
   in docs/TRAILER.md, no external assets and no upload; core chrome
