@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets, Please, BUILD R25, a cozy 2D night train</title>
+<title>Tickets, Please, BUILD R26, a cozy 2D night train</title>
 <meta name="description" content="Tickets, Please is a fully 2D pixel cutaway night train game. Punch tickets, pour tea, mind the weather front, keep the timetable you chose, and bring everybody home by morning.">
 <meta name="theme-color" content="#141a33">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tickets, Please, BUILD R25">
+<meta property="og:title" content="Tickets, Please, BUILD R26">
 <meta property="og:description" content="One small night train, five stations, everybody home by morning. Cozy, Brisk or Night Mail timetables, a weather front moving across the valley, and tea for the carriage.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Tickets, Please, BUILD R25">
+<meta name="twitter:title" content="Tickets, Please, BUILD R26">
 <meta name="twitter:description" content="A fully 2D pixel cutaway night train. Punch tickets, pour tea, mind the front, keep your timetable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141a33'/%3E%3Crect x='3' y='12' width='22' height='10' fill='%23a06a34'/%3E%3Crect x='6' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='13' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='20' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Ccircle cx='9' cy='24' r='3' fill='%23c9973f'/%3E%3Ccircle cx='21' cy='24' r='3' fill='%23c9973f'/%3E%3Crect x='25' y='8' width='3' height='6' fill='%23f3e3bd'/%3E%3C/svg%3E">
 <style>
@@ -35,27 +35,43 @@
   body.title-mode .hud, body.title-mode #prompt{display:none !important;}
 
   /* Timetable ticket stub, top left */
+  /* R26 ticket hierarchy: station, clock and next due big, one
+     forecast line, route strip, and the rest folded into the full
+     ticket behind I. Nothing deleted, nothing tiny. */
   #timetable{top:14px; left:16px; transform:rotate(-1.2deg) scale(var(--hs,1)); transform-origin:top left;
     background:linear-gradient(160deg,var(--paper) 0%,var(--paper2) 100%);
     border:2px solid #a97f3d; border-radius:4px; padding:8px 14px 7px 12px;
     box-shadow:0 4px 14px rgba(0,0,0,.55), inset 0 0 22px rgba(150,105,40,.35);
-    min-width:292px; padding-right:58px;}
-  #timetable:before{content:""; position:absolute; right:34px; top:4px; bottom:4px;
+    width:min(528px,45vw); padding-right:calc(74px * var(--ts,1));}
+  #timetable:before{content:""; position:absolute; right:calc(68px * var(--ts,1)); top:4px; bottom:4px;
     border-left:2px dashed rgba(120,85,35,.55);}
-  #timetable .route{font-variant:small-caps; letter-spacing:.03em; font-size:calc(17.5px * var(--ts,1)); white-space:nowrap; font-weight:bold;}
+  #timetable .route{font-variant:small-caps; letter-spacing:.03em; font-size:calc(20px * var(--ts,1)); line-height:1.1; white-space:nowrap; font-weight:bold;}
   #timetable .route i{color:var(--brass2); font-style:italic; font-weight:normal;}
-  #timetable .sub{font-size:calc(12.5px * var(--ts,1)); font-style:italic; color:#5d4423; margin-top:1px;}
-  #timetable .clock{position:absolute; right:8px; top:10px; text-align:center;
-    font-family:'Courier New',monospace; font-weight:bold; font-size:calc(17px * var(--ts,1)); line-height:1;}
+  #timetable .sub{font-size:calc(14.5px * var(--ts,1)); font-style:italic; color:#4d3719; margin-top:2px; line-height:1.25;}
+  #timetable .sub b{font-family:'Courier New',monospace; font-style:normal; color:var(--ink);}
+  #timetable .clock{position:absolute; right:2px; top:10px; width:calc(62px * var(--ts,1)); text-align:center; white-space:nowrap;
+    font-family:'Courier New',monospace; font-weight:bold; font-size:calc(20px * var(--ts,1)); line-height:1;}
   #timetable .clock small{display:block; font-family:Georgia,serif; font-style:italic;
     font-weight:normal; font-size:calc(10px * var(--ts,1)); color:#5d4423; margin-top:3px;}
   #timetable .late{color:var(--red);}
-  #forecast{font-size:calc(11.5px * var(--ts,1)); font-style:italic; color:#6d4d1d; margin-top:3px;
-    border-top:1px dashed rgba(120,85,35,.45); padding-top:3px; max-width:340px; line-height:1.35;}
+  #forecast{font-size:calc(13.5px * var(--ts,1)); font-style:italic; color:#543d1c; margin-top:4px;
+    border-top:1px dashed rgba(120,85,35,.45); padding-top:4px; line-height:1.3;}
+  #ticketdetail{display:none; font-size:calc(13px * var(--ts,1)); font-style:italic;
+    color:#4d3719; line-height:1.45; margin-top:5px; padding-top:5px;
+    border-top:2px dashed rgba(120,85,35,.55);}
+  body.ticket-open #ticketdetail{display:block;}
+  #ticketdetail .dhead{font-variant:small-caps; font-style:normal; font-weight:bold;
+    letter-spacing:.03em; color:var(--ink);}
+  #ticketdetail b{font-family:'Courier New',monospace; font-style:normal; color:var(--ink);}
+  #ticketdetail .warn{color:#7c211c; font-weight:bold;}
+  #ticketfoot{font-size:calc(12px * var(--ts,1)); font-style:italic; color:#6d4d1d; margin-top:4px;}
+  #ticketfoot .key{display:inline-block; font-family:'Courier New',monospace; font-style:normal;
+    font-weight:bold; background:#2b1d12; color:#f3e3bd; border-radius:3px;
+    padding:0 6px 1px; margin-right:5px; box-shadow:0 2px 0 #000;}
   #forecast b{font-family:'Courier New',monospace; font-style:normal; color:var(--ink);}
   #forecast .warn{color:#7c211c; font-weight:bold;}
   #routestrip{display:flex; align-items:center; gap:5px; margin-top:5px; padding-top:5px;
-    border-top:1px dashed rgba(120,85,35,.5); font-size:calc(11px * var(--ts,1)); font-variant:small-caps;
+    border-top:1px dashed rgba(120,85,35,.5); font-size:calc(12.5px * var(--ts,1)); font-variant:small-caps;
     font-weight:bold; letter-spacing:.02em; white-space:nowrap;}
   #routestrip .st{color:#75501b;}
   #routestrip .st.done{color:#5d4423;}
@@ -159,10 +175,14 @@
      Nothing is deleted; the full ticket returns at Fogmere, and
      veterans never see this class. */
   body.first-night #hint, body.first-night #forecast,
+  body.first-night #ticketdetail, body.first-night #ticketfoot,
   body.first-night #routestrip, body.first-night #purse .rep,
   body.first-night #purse .comfortnotes,
   body.first-night #buildstamp{display:none !important;}
   body.first-night.station-quiet #gauges{display:none !important;}
+  /* R26: the quiet first night ticket keeps its small stub shape */
+  body.first-night #timetable{width:min(368px,45vw);}
+  body.first-night.text-largest #timetable{width:min(438px,60vw);}
 
   #toast{position:absolute; left:50%; top:15%; transform:translateX(-50%) rotate(-1deg) scale(var(--hs,1)); transform-origin:top center;
     z-index:9; pointer-events:none; display:none; text-align:center; max-width:min(560px,92%);
@@ -631,20 +651,27 @@
   body.text-largest #prompt{bottom:82px;}
   body.text-largest #toast{left:auto; right:16px; max-width:min(420px,34vw);
     transform:rotate(-1deg);}
-  /* R25: at largest text the forecast wall covered the station
-     sign. The route, sub line and clock keep largest type; the
-     forecast and route strip hold standard size on a wider ticket,
-     so the whole stub ends above the sign at both desktop sizes. */
-  body.text-largest #timetable{width:min(620px,58vw); max-width:min(620px,58vw); padding:6px 58px 6px 12px;}
-  body.text-largest #forecast{max-width:none; font-size:11.5px; line-height:1.25;}
-  body.text-largest #routestrip{font-size:11px; flex-wrap:wrap; row-gap:2px;}
+  /* R26: the R25 forecast cap is gone. The folded ticket is short
+     enough that largest text rides at full size at 1280x720 and the
+     stub still ends above the station sign. At a short window the
+     ticket steps down part way, still above standard size, so the
+     sign stays clear at 1024x640 too. */
+  body.text-largest #timetable{width:min(648px,60vw); max-width:min(648px,60vw); padding:7px calc(74px * var(--ts,1)) 7px 12px;}
+  body.text-largest #routestrip{flex-wrap:wrap; row-gap:2px;}
   body.text-largest #toast{padding:5px 14px;}
   body.text-largest #toast .big{font-size:19px;}
   body.text-largest #toast .small{font-size:12px;}
   @media (max-height:700px){
-    body.text-largest #timetable{padding:5px 58px 5px 12px;}
-    body.text-largest #timetable .route{font-size:19px;}
-    body.text-largest #timetable .sub{font-size:13px;}
+    body.text-largest #timetable{padding:6px 70px 6px 12px;}
+    body.text-largest #timetable:before{right:64px;}
+    body.text-largest #timetable .clock{width:58px;}
+    body.text-largest #timetable .route{font-size:21px;}
+    body.text-largest #timetable .sub{font-size:15.5px;}
+    body.text-largest #timetable .clock{font-size:18px;}
+    body.text-largest #forecast{font-size:15px;}
+    body.text-largest #ticketdetail{font-size:14.5px; line-height:1.4;}
+    body.text-largest #routestrip{font-size:13px;}
+    body.text-largest #ticketfoot{font-size:12.5px;}
   }
   /* BUILD R14 seed and save code box, journal page, paper and brass */
   #seedbox{margin-bottom:11px; border:2px solid #a97f3d; border-radius:6px;
@@ -688,7 +715,7 @@
     #hint{display:none;}
     #timetable{min-width:0; max-width:47vw;}
     #timetable .route{white-space:normal; line-height:1.15;}
-    #forecast{max-width:39vw; font-size:calc(10.5px * var(--ts,1)); line-height:1.3;}
+    #forecast{line-height:1.3;}
     #routestrip{flex-wrap:wrap; white-space:normal; row-gap:2px;}
     #routestrip .seg{min-width:4px;}
     #purse{max-width:29vw;}
@@ -733,8 +760,10 @@
     <div class="route" id="route">Bramblewick <i>to</i> Fogmere</div>
     <div class="sub" id="routesub">due 22:02, clear night</div>
     <div class="clock"><span id="clock">21:10</span><small>valley time</small></div>
-    <div id="forecast">forecast: clear night</div>
+    <div id="forecast">clear night</div>
+    <div id="ticketdetail"></div>
     <div id="routestrip"></div>
+    <div id="ticketfoot"></div>
   </div>
 
   <div class="hud" id="purse">
@@ -760,7 +789,7 @@
   <div id="caption" role="status" aria-live="polite"></div>
   <div id="toast" role="status" aria-live="polite"><div class="big"></div><div class="small"></div></div>
 
-  <div class="hud" id="buildstamp">BUILD R25</div>
+  <div class="hud" id="buildstamp">BUILD R26</div>
   <div class="hud" id="hint"></div>
 
   <div id="dialogue" role="dialog" aria-label="Conversation">
@@ -784,7 +813,7 @@
       <button type="button" class="titlelink" id="titleledger">Ledger and cars (L)</button>
       <button type="button" class="titlelink" id="titlehowto">How to play</button>
     </div>
-    <div class="stamp">BUILD R25</div>
+    <div class="stamp">BUILD R26</div>
   </div>
 
   <div class="overlay" id="upgrade" role="dialog" aria-label="Ledger">
@@ -847,7 +876,7 @@
 <div id="printsummary" aria-hidden="true"></div>
 <script>
 'use strict';
-/* Tickets, Please, BUILD R25. Fully 2D, side view, canvas pixel art. */
+/* Tickets, Please, BUILD R26. Fully 2D, side view, canvas pixel art. */
 const W = 480, H = 270;
 const cv = document.getElementById('game');
 let ctx = cv.getContext('2d');
@@ -870,7 +899,7 @@ function dither(x,y,w,h,c,step){ ctx.fillStyle=c; for(let j=0;j<h;j+=step) for(l
    to English, a missing English key shows the key itself. */
 const STRINGS = {
  en:{
-  'meta.title':'Tickets, Please, BUILD R25, a cozy 2D night train',
+  'meta.title':'Tickets, Please, BUILD R26, a cozy 2D night train',
   'hud.comfort':'passenger comfort','hud.word':'word of mouth',
   'hud.stores':'engine stores','hud.coal':'coal','hud.water':'water',
   'hud.sand':'sand','hud.low':'LOW','hud.empty':'EMPTY',
@@ -905,7 +934,7 @@ const STRINGS = {
   'tab.wardrobe':'Wardrobe','tab.house':'House','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'The conductor journal: stamped milestones, keepsakes, and the second line when the valley calls you a legend.',
-  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R25.',
+  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R26.',
   'ledger.choose.wardrobe':'Your train and the conductor wardrobe: name the train, paint its livery stripe, and dress the conductor. Cosmetic only, no stats, kept per conductor.',
   'ledger.choose.house':'The conductor house at Hearthcombe: cozy home upgrades shown on the named cottage in the dawn scene, plus one small rest bonus choice. Tab turns the ledger page.',
   'ledger.choose.shop':"Spend the night's takings. Cars, engine work and fittings appear on the train at once, labelled. Tab turns the ledger page.",
@@ -922,7 +951,7 @@ const STRINGS = {
   'toast.languageNow':'Language is now {v} ({note}), saved in the ledger'
  },
  fr:{
-  'meta.title':'Tickets, Please, BUILD R25, un petit train de nuit en 2D',
+  'meta.title':'Tickets, Please, BUILD R26, un petit train de nuit en 2D',
   'hud.comfort':'confort des voyageurs','hud.word':'bouche à oreille',
   'hud.stores':'réserves machine','hud.coal':'charbon','hud.water':'eau',
   'hud.sand':'sable','hud.low':'BAS','hud.empty':'VIDE',
@@ -957,7 +986,7 @@ const STRINGS = {
   'tab.wardrobe':'Garde-robe','tab.house':'Maison','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'Le journal du contrôleur : jalons tamponnés, souvenirs, et la deuxième ligne quand la vallée vous dit légende.',
-  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R25.',
+  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R26.',
   'ledger.choose.wardrobe':'Votre train et la garde-robe du contrôleur : nommez le train, peignez sa bande, habillez le contrôleur. Cosmétique seulement, sans stats, par contrôleur.',
   'ledger.choose.house':"La maison du contrôleur à Hearthcombe : améliorations douillettes montrées sur la chaumière nommée à l'aube, plus un petit choix de repos. Tab tourne la page du registre.",
   'ledger.choose.shop':'Dépensez la recette de la nuit. Voitures, machine et équipements apparaissent sur le train aussitôt, étiquetés. Tab tourne la page du registre.',
@@ -1427,6 +1456,7 @@ const RESERVED_KEYS = {
   KeyM:'M is sound', KeyH:'H hides the HUD',
   KeyO:'O talks to the stationmaster',
   KeyF:'F is gentler lightning', KeyX:'X dismisses hints',
+  KeyI:'I unfolds the full ticket',
   Minus:'minus is volume', Equal:'equals is volume'};
 const MODIFIER_KEYS = ['ShiftLeft','ShiftRight','ControlLeft','ControlRight',
   'AltLeft','AltRight','MetaLeft','MetaRight','CapsLock'];
@@ -1552,7 +1582,7 @@ function syncControlPrompts(){
     '<b>'+escHtml(keyLabel(save.keybinds.throttleUp))+'</b>/<b>'+
     escHtml(keyLabel(save.keybinds.throttleDown))+'</b> or <b>Up</b>/<b>Down</b> throttle &nbsp; <b>'+
     escHtml(keyLabel(save.keybinds.brake))+'</b> or <b>B</b> brake &nbsp; <b>1</b> to <b>4</b> choose<br>' +
-    '<b>'+escHtml(keyLabel(save.keybinds.depart))+'</b> depart &nbsp; <b>T</b> stores &nbsp; <b>C</b> contract &nbsp; <b>Q</b> tend the cars &nbsp; <b>N</b> mail stop &nbsp; <b>O</b> stationmaster &nbsp; <b>R</b> emergency stores &nbsp; <b>L</b> ledger<br>' +
+    '<b>'+escHtml(keyLabel(save.keybinds.depart))+'</b> depart &nbsp; <b>T</b> stores &nbsp; <b>C</b> contract &nbsp; <b>Q</b> tend the cars &nbsp; <b>N</b> mail stop &nbsp; <b>O</b> stationmaster &nbsp; <b>R</b> emergency stores &nbsp; <b>L</b> ledger &nbsp; <b>I</b> full ticket<br>' +
     'Gamepad: stick or dpad walk and throttle, <b>Pad A</b> interact, <b>Pad Y</b> depart, <b>Pad B</b> brake, <b>Pad Start</b> pause<br>' +
     '<b>Tab</b> or arrows move in menus, <b>Enter</b> confirms &nbsp; <b>M</b> sound &nbsp; <b>-</b>/<b>=</b> volume &nbsp; <b>H</b> hide HUD &nbsp; <b>0</b> or <b>F9</b> photo moment, any key resumes &nbsp; <b>F</b> gentler lightning';
   const resume = $('pauseresume');
@@ -8104,7 +8134,7 @@ function nightRecapText(){
     return save.lastRecapText;
   const endStation = STATIONS[routeEnd()].name;
   const lines = [];
-  lines.push('Tickets, Please, BUILD R25');
+  lines.push('Tickets, Please, BUILD R26');
   lines.push('Night recap: '+slotLabel(activeSlot,save)+
     ', night '+Math.max(1,save.runs)+', '+timetable().name+' timetable');
   lines.push('Route: Bramblewick to '+endStation+', '+
@@ -8249,7 +8279,7 @@ function renderRecapBox(){
   });
   $('recap-print').addEventListener('click', ()=>{
     const el2 = $('printsummary');
-    el2.innerHTML = '<h1>Tickets, Please, BUILD R25</h1>' +
+    el2.innerHTML = '<h1>Tickets, Please, BUILD R26</h1>' +
       '<div>'+escHtml(slotLabel(activeSlot,save))+
       ', the conductor journal summary.</div>' +
       '<h2>Night recap</h2><pre>'+escHtml(nightRecapText())+'</pre>' +
@@ -8281,6 +8311,7 @@ function renderGuidePage(){
     '<div>'+k('throttleUp')+'/'+k('throttleDown')+' or <b>Up</b>/<b>Down</b> throttle, '+k('brake')+' or <b>B</b> brake</div><div>'+k('depart')+' depart at a stop, <b>1</b> to <b>4</b> choose on a card</div>' +
     '<div><b>T</b> stores at a station, timetable above or <b>T</b> on the title</div><div><b>C</b> contract at Bramblewick, <b>G</b> town or grand tour at its stop</div>' +
     '<div><b>Q</b> tend the cars on a leg, <b>N</b> Night Mail exchange at a stop</div><div><b>O</b> stationmaster at a stop, <b>R</b> emergency stores when running low</div>' +
+    '<div><b>I</b> unfold or fold the full ticket: front, contract, event, boarding</div><div>The ticket stub itself keeps station, clock, next due and one forecast line</div>' +
     '<div><b>L</b> ledger from the title and at dawn, <b>Tab</b> turns the page</div><div>'+k('pause')+' or <b>P</b> pause, <b>Esc</b> puts a card down</div>' +
     '<div><b>V</b> tonight\'s sky, <b>M</b> sound, <b>-</b>/<b>=</b> volume</div><div><b>H</b> hide HUD, <b>F</b> gentler lightning, <b>X</b> dismiss hints</div>' +
     '<div><b>0</b> or <b>F9</b> photo moment on the title or the night</div><div>Any key or click resumes from a photo moment</div>' +
@@ -8312,6 +8343,8 @@ function renderGuidePage(){
     '<h3>Second year and the conductor house, BUILD R21</h3>' +
     '<div>The valley year is twelve nights. From <b>year two</b> (after night 12) every town runs the <b>second year variant</b> of its event, Bramble Fair rematch, lantern parade, comet return, lead moth and your chair at the hearth supper, with the same guest a year on and new priced choices. Returning passengers greet you with where their story went over the year. The journal holds a <b>year page</b> with the year standing, the variants and the arcs met. A night seed still picks which event and faces ride; the year itself is your real year.</div>' +
     '<div>The ledger <b>House</b> page sells cozy upgrades for your cottage at Hearthcombe: window boxes, porch lanterns, garden gate, wood stove, reading nook and a quilted guest bunk. Each appears on the named house in the dawn scene at once; press an owned card to put it away or show it again. Cosmetic, plus one <b>rest bonus choice</b> that wakes with the first upgrade: <b>Deep Rest</b> halves curve, skid, gust and hard arrival comfort losses, <b>Hearth Tea at Dusk</b> starts the tender with 10 more coal and water to its cap, <b>Porch Dawn</b> pays 6 coins at dawn. Change the choice free in the ledger. House and rest are kept per conductor, kept on a second line, and carried in save codes.</div>' +
+    '<h3>One readable ticket, BUILD R26</h3>' +
+    '<div>The timetable ticket reads in one glance now: station, clock and next due big, one forecast line with the hazard and the stores the leg will take, then the route strip. The weather front, town perk, night mail tally, contract, tonight event and boarding list fold into the full ticket behind <b>I</b>, at reading size, and <b>I</b> folds it away again. Nothing was deleted; the detail simply waits until you ask for it. Largest text rides at full size on the ticket at 1280 by 720, and steps down part way, still above standard, at shorter windows so the station sign stays clear. A first night keeps its quiet ticket exactly as before, and the full ticket returns with the rest of the HUD at the first arrival.</div>' +
     '<h3>One sign per station, BUILD R25</h3>' +
     '<div>Each platform now reads in one glance: the station name sign stands clear of bunting, lanterns and props, tonight town event is named on the one platform notice board with the word of mouth notes (the separate red banner is gone, the event itself is unchanged, still <b>G</b> at its stop), and the train name rides the car plates alone so the stationmaster plate has the platform end to itself. On a first night the notice board waits with the rest of the quiet HUD until the first arrival. Nothing was removed from the night; the signs simply stopped shouting over each other.</div>' +
     '<h3>Language, BUILD R22</h3>' +
@@ -8330,9 +8363,9 @@ function renderGuidePage(){
     '<div>The music box plays a gentle original motif for tonight\'s season, winter, spring, summer or autumn, written for this game. It ducks under conversation, deeper under a stationmaster favour, follows <b>M</b> mute and the volume keys, and is captioned when a motif begins.</div>' +
     '<div>If the recorded beds cannot load, the synthesis mix carries the night alone. If browser saving is unavailable, as in a private window, the night still runs for this session and a save code from the journal keeps a conductor safe.</div>' +
     '<h3>Credits and sources</h3>' +
-    '<div>Tickets, Please, <b>BUILD R25</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
+    '<div>Tickets, Please, <b>BUILD R26</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
     '<div>Recorded sound beds are public domain and CC0 recordings from Wikimedia Commons, trimmed and looped: country night crickets, rain, rain and thunder, a Bremerhaven fog signal, hearth crackle, a tea pour, church bells, pass wind, a departing train bed and dawn birds. Full per file provenance, authors and licences are kept in <b>assets/SOURCES.md</b> with the game. Synthesis cues, rail clacks, punch, bell, coin and music box, are written for this game. No copyrighted music.</div>' +
-    '<div>Desktop only. Progress saves in your browser; R1 to R24 saves load and migrate as conductor one, keeping their timetable.</div>' +
+    '<div>Desktop only. Progress saves in your browser; R1 to R25 saves load and migrate as conductor one, keeping their timetable.</div>' +
     '</div>';
   renderBindBox('guidebinds','guide');
   for(const id of ['cozy','brisk','nightmail']){
@@ -9650,7 +9683,17 @@ function tonightStub(){
   }
   return out;
 }
-let forecastCache = {key:'', html:''};
+let forecastCache = {key:'', line:'', detail:''};
+/* R26: the ticket stub carries one forecast line, hazard and stores.
+   Everything the old forecast wall held, front, perk, night mail,
+   contract, tonight event and the boarding list, folds into the
+   full ticket behind I at reading size. Same words, nothing cut. */
+let ticketOpen = false;
+function setTicketOpen(on){
+  ticketOpen = !!on;
+  document.body.classList.toggle('ticket-open', ticketOpen);
+  lastHUD = '';
+}
 function forecastHTML(){
   const c = G.contract;
   const fkey = [G.mode,G.station,G.leg,G.sanded,G.stormChoice,
@@ -9661,19 +9704,30 @@ function forecastHTML(){
     (G.comfortNotes||[]).map(n=>n.id+(n.fixed?'1':'0')).join(','),
     G.mailExchanged, G.mailMissed, mailPending(),
     STATIONMASTERS.map(sm=>townPerkUnlocked(sm.id)?'1':'0').join('')].join('/');
-  if(fkey===forecastCache.key) return forecastCache.html;
-  const html = forecastHTMLFresh();
-  forecastCache = {key:fkey, html};
-  return html;
+  if(fkey!==forecastCache.key){
+    const fresh = forecastHTMLFresh();
+    forecastCache = {key:fkey, line:fresh.line, detail:fresh.detail};
+  }
+  return forecastCache;
+}
+function ticketDetailHTML(){
+  const lines = [frontText()];
+  if(townPerkUnlocked('fogmere'))
+    lines.push('Ivo Lantern Forecast: front burn eased, curves called earlier');
+  if(timetableId()==='nightmail')
+    lines.push('night mail: '+G.mailExchanged+' exchanged'+
+      (mailPending() ? ', <b>mail waiting here (N)</b>' : ''));
+  for(const stub of [contractStub(), tonightStub()])
+    for(const part of stub.split('<br>')) if(part) lines.push(part);
+  return '<div class="dhead">The full ticket</div>' +
+    lines.map(l=>'<div>'+l+'</div>').join('');
 }
 function forecastHTMLFresh(){
-  const r11 = '<br>'+frontText()+
-    (townPerkUnlocked('fogmere')
-      ? '<br>Ivo Lantern Forecast: front burn eased, curves called earlier' : '')+
-    (timetableId()==='nightmail'
-      ? '<br>night mail: '+G.mailExchanged+' exchanged'+
-        (mailPending() ? ', <b>mail waiting here (N)</b>' : '') : '');
-  if(G.mode==='end') return 'forecast: dawn over '+STATIONS[G.station].name+', birds up, everybody home, stores can rest'+r11+contractStub()+tonightStub();
+  const cap1 = t => t.charAt(0).toUpperCase()+t.slice(1);
+  const detail = ticketDetailHTML();
+  if(G.mode==='end') return {detail,
+    line:'Dawn over '+STATIONS[G.station].name+
+      '. Birds up, everybody home, stores can rest.'};
   if(G.mode==='running'){
     const use = forecastUse(G.leg);
     let state = LEG_PLAN[G.leg].hazard;
@@ -9682,16 +9736,17 @@ function forecastHTMLFresh(){
     if(G.leg===1) state = G.sanded ? 'icy curve sanded, safe '+curveSafe()
       : 'icy curve, safe '+curveSafe()+' unsanded';
     const cap = speedCapNow();
-    return 'forecast: '+state+', due <b>'+fmtClock(dueFor(G.leg+1))+'</b> ('+timetable().name+'), about '+use.coal+' coal and '+use.water+
-      ' water this leg'+(cap.why ? ', <span class="warn">'+cap.why+'</span>' : '')+r11+contractStub()+tonightStub();
+    return {detail, line:cap1(state)+'. About <b>'+use.coal+'</b> coal, <b>'+
+      use.water+'</b> water this leg.'+
+      (cap.why ? ' <span class="warn">'+cap1(cap.why)+'.</span>' : '')};
   }
   const leg = G.station;
-  if(leg>=4) return 'forecast: end of the line';
+  if(leg>=4) return {detail, line:'End of the line.'};
   const use = forecastUse(leg);
   const short = G.fuel<use.coal || G.water<use.water;
-  return 'forecast to '+STATIONS[leg+1].name+', due <b>'+fmtClock(dueFor(leg+1))+'</b> ('+timetable().name+'): '+LEG_PLAN[leg].hazard+
-    '. About <b>'+use.coal+'</b> coal, <b>'+use.water+'</b> water.'+
-    (short ? ' <span class="warn">Short of stores, press T</span>' : '')+r11+contractStub()+tonightStub();
+  return {detail, line:cap1(LEG_PLAN[leg].hazard)+'. About <b>'+use.coal+
+    '</b> coal, <b>'+use.water+'</b> water.'+
+    (short ? ' <span class="warn">Short of stores, press T.</span>' : '')};
 }
 /* R10 first night hints: one short contextual tag at a time, taught
    in play in the order the night asks for them. Walk, punch, tea,
@@ -9802,31 +9857,41 @@ function syncHUD(){
   if(G.mode==='running'){
     route = STATIONS[G.leg].name+' <i>to</i> '+STATIONS[G.leg+1].name;
     const remain = Math.max(0, Math.round(legLen()-G.dist));
-    sub = 'due '+fmtClock(dueFor(G.leg+1))+' ('+timetable().name+'), '+remain+' m to go, '+G.weather;
+    sub = STATIONS[G.leg+1].name+' due <b>'+fmtClock(dueFor(G.leg+1))+
+      '</b>, '+timetable().name+', '+remain+' m to go';
   } else if(G.mode==='end'){
     route = STATIONS[G.station].name+' <i>terminus</i>';
     sub = STATIONS[G.station].weather+', everybody home';
   } else {
     route = STATIONS[G.station].name+' <i>station</i>';
-    sub = G.boarded
-      ? (G.firstQuiet ? 'all aboard, ready when you are'
-                      : 'all aboard, ready when you are. T for stores')
-      : (G.firstQuiet ? 'passengers boarding'
-                      : 'passengers boarding, check their tickets');
+    /* R26 next due big on the stub. A first night keeps its quiet
+       sub line word for word until the full ticket returns. */
+    sub = G.firstQuiet
+      ? (G.boarded ? 'all aboard, ready when you are'
+                   : 'passengers boarding')
+      : (STATIONS[G.station+1]
+        ? 'next '+STATIONS[G.station+1].name+' due <b>'+
+          fmtClock(dueFor(G.station+1))+'</b>, '+timetable().name+
+          (G.boarded ? ', all aboard' : ', boarding')
+        : 'end of the line, everybody home');
   }
   const clockTxt = fmtClock(G.clock);
   const due = G.mode==='running' ? dueFor(G.leg+1) : null;
   const late = due && G.clock>due;
   const here = G.mode==='running' ? G.leg+1 : G.station;
   const fc = forecastHTML();
-  const key = route+sub+fc+clockTxt+G.coins+save.bank+save.reputation+Math.round(G.comfort)+comfortCeiling()+comfortNotesText()+
+  const key = route+sub+fc.line+fc.detail+ticketOpen+clockTxt+G.coins+save.bank+save.reputation+Math.round(G.comfort)+comfortCeiling()+comfortNotesText()+
     Math.round(G.speed)+G.notch+Math.round(G.fuel)+Math.round(G.water)+G.sand+here+save.routeUnlocked+
     (brakeHeld()?'B':'')+inputMode+JSON.stringify(save.keybinds);
   if(key!==lastHUD){
     lastHUD = key;
     $('route').innerHTML = route;
-    $('routesub').textContent = sub;
-    $('forecast').innerHTML = fc;
+    $('routesub').innerHTML = sub;
+    $('forecast').innerHTML = fc.line;
+    $('ticketdetail').innerHTML = fc.detail;
+    $('ticketfoot').innerHTML = '<span class="key">I</span>' +
+      (ticketOpen ? 'folds the ticket away'
+                  : 'full ticket: front, contract, event, boarding');
     $('clock').textContent = clockTxt;
     $('clock').className = late ? 'late' : '';
     $('coins').textContent = String(save.bank + G.coins);
@@ -10040,6 +10105,7 @@ function tonightLineText(){
   return route+'. '+sky+'.'+event;
 }
 function toTitle(){
+  setTicketOpen(false);
   newRun();
   G.mode='title';
   document.body.classList.add('title-mode');
@@ -10066,6 +10132,7 @@ function startRun(){
     $('title').style.display='none';
     $('admire').style.display='none';
     document.body.classList.remove('title-mode');
+    setTicketOpen(false);
     newRun();
     G.mode='station';
     toast('Bramblewick', G.onboard
@@ -10431,7 +10498,7 @@ window.addEventListener('keydown', e=>{
     if(e.code==='KeyX')
       toast(save.onboard.done ? 'Hints already put away' : 'Hints ride tonight',
         'the pause card keeps every key, conductor',1.8);
-    if(['KeyC','KeyG','KeyN','KeyO','KeyQ','KeyR'].includes(e.code))
+    if(['KeyC','KeyG','KeyN','KeyO','KeyQ','KeyR','KeyI'].includes(e.code))
       toast('That key works on the night',
         'punch the ticket first, conductor',1.8);
     return;
@@ -10504,6 +10571,12 @@ window.addEventListener('keydown', e=>{
     if(G.onboard && !save.onboard.done) dismissOnboard();
     else toast('Hints already put away',
       'the pause card keeps every key, conductor',1.8);
+    return;
+  }
+  if(e.code==='KeyI' && !G.dialogue){
+    if(firstNightQuiet())
+      toast('The full ticket waits','it returns with the rest of the HUD at Fogmere',2.2);
+    else setTicketOpen(!ticketOpen);
     return;
   }
   if(e.code==='KeyQ' && !G.dialogue){
@@ -10593,7 +10666,7 @@ toTitle();
 let lastTs = performance.now(), fpsAcc=0, fpsN=0, fpsShown=60, worstFrame=0;
 let workMs=0, workN=0, workWorst=0, workWindow=0, workWindowN=0;
 window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.level(),
-  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R25',
+  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R26',
   settings:()=>settingsLabels(), paused:()=>paused,
   title:()=>({begin:document.getElementById('beginlab').textContent,
     links:[...document.querySelectorAll('#title button')]
@@ -10694,6 +10767,13 @@ window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.leve
   caps:()=>({stores:capStores(),sand:capSand(),burn:burnFactor()}),
   audioState:()=>AudioSys.state(), variant:()=>G.variant, dawn:()=>G.dawn,
   curveSafe:()=>curveSafe(), forecast:leg=>forecastUse(leg),
+  ticket:()=>({open:ticketOpen,
+    route:document.getElementById('route').innerText,
+    sub:document.getElementById('routesub').innerText,
+    clock:document.getElementById('clock').innerText,
+    line:document.getElementById('forecast').innerText,
+    detail:document.getElementById('ticketdetail').innerText,
+    foot:document.getElementById('ticketfoot').innerText}),
   legPlan:()=>LEG_PLAN.map(l=>l.forecast),
   layout:()=>({cars:LAYOUT.cars.map(c=>({kind:c.kind,x:c.x,w:c.w,label:c.label})),
     leftBound:LAYOUT.leftBound, rightBound:LAYOUT.rightBound, camMax:LAYOUT.camMax,

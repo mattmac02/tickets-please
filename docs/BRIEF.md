@@ -62,7 +62,7 @@ Agreed Dec 29, 2026. Matt directed: use all skills, context, and notes gathered 
 ## Update Dec 29, 2026 4:36pm Toronto
 - Matt: skip mobile/touch entirely, desktop is the platform. R7 is desktop accessibility, performance hardening, polish, bug hunt, then weakest verified area. Report per round, do not hold milestones.
 
-## Status, BUILD R25
+## Status, BUILD R26
 
 The brief above is the original Dec 29, 2026 agreement, kept as
 written. Where the game stands now:
@@ -77,6 +77,20 @@ written. Where the game stands now:
   profiles, the twelve night calendar, photo moments, night seed
   and save codes, seasonal music box motifs, and resilience for
   blocked audio, storage and WebAudio.
+- R26 one readable ticket: the veteran timetable ticket hierarchy
+  rebuilt. Station, clock and next due big, one forecast line with
+  hazard, stores and red warnings, route strip, and the weather
+  front, perk, night mail, contract, tonight event and boarding
+  list folded into the full ticket behind I at reading size, same
+  words, nothing deleted. Minimum ticket type 12px at 1280x720
+  standard; the R25 largest text forecast cap is removed, full
+  largest size at 1280x720, part way step still above standard at
+  1024x640 so the sign stays clear, tradeoff stated in README and
+  CHANGELOG. All stations, driving legs and dawn audited, before
+  and after pairs in screenshots/r26. Night one quiet HUD, title
+  and prompts untouched. French expansion not merged; the shipped
+  partial French is audited honestly in docs/LOCALISATION.md.
+  Save codes stay TP14, R1 to R25 saves load unchanged.
 - R25 one sign per station: station scene sign declutter at all
   five stations, night one and veteran. One readable station name
   sign clear of bunting, lanterns and props; the red event banner
@@ -180,7 +194,7 @@ written. Where the game stands now:
   finalised.
 - Hard rules held every round: fully 2D side view pixel cutaway,
   no 3D, no Blender, no emojis, no em dashes, decisions over
-  chores, desktop only, save compatibility R1 to R24, no external
+  chores, desktop only, save compatibility R1 to R25, no external
   requests, authored art with CC0 and public domain recorded beds
   only (see `assets/SOURCES.md`).
 - Still open, honestly: Matt's laptop frame rate and look govern

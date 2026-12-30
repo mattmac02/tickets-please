@@ -1,6 +1,6 @@
 # Tickets, Please
 
-BUILD R25. A fully 2D, side view, pixel art night train game. You are the
+BUILD R26. A fully 2D, side view, pixel art night train game. You are the
 conductor of one small train crossing the valley at night: punch tickets,
 pour tea, serve dinner, dim the sleeper lamps, mind the curves in fog,
 snow, aurora and rain, keep the timetable you chose, and spend the
@@ -11,7 +11,7 @@ Play it on GitHub Pages, open `index.html` in a browser, or take the
 offline copy in `dist/` (index, audio bundle, README, licence and
 sources, zip ready for itch.io, plays from a file on disk). No build
 step, no external requests. Desktop only, no touch controls. Progress
-saves in your browser; R1 to R24 saves load and migrate in place as
+saves in your browser; R1 to R25 saves load and migrate in place as
 conductor one, starting on the Cozy timetable.
 
 ## How a night runs
@@ -74,6 +74,35 @@ saves load unchanged, gaining the plain cottage.
 
 Store page copy and capsule composition notes are drafted in
 `docs/STORE.md`, in-game art only, nothing uploaded.
+
+## One readable ticket, BUILD R26
+
+R25 cleared the station signs. The veteran timetable ticket top
+left was still a dense wall of tiny text: forecast, weather front,
+town perk, night mail tally, contract, tonight event and the
+boarding list, all at 11.5px, and at largest text the forecast was
+capped at standard size to keep it off the sign. R26 is the ticket
+readability round. The stub now reads in one glance: station,
+clock and next due big, one forecast line with the hazard and the
+stores the leg will take (short of stores and speed caps still
+warn in red on that line), then the route strip. Everything else
+folds into the full ticket behind I, at reading size, and I folds
+it away again; the stub foot says so. Nothing was deleted and the
+detail words are the same words. Minimum ticket type at 1280x720
+standard text is the 12px stub foot; forecast 13.5px, detail 13px,
+route strip 12.5px, next due 14.5px, station and clock 20px. The
+R25 largest text cap is gone: at 1280x720 largest text rides at
+full size (forecast 17.55px) and the collapsed stub ends above the
+station sign. At 1024x640 largest text the ticket steps down part
+way, still above standard (forecast 15px, station 21px), so the
+sign stays clear there too; that is the one tradeoff, stated
+plainly. Expanded, the full ticket covers the sign while it is
+open, by design, and folds with I. Night one keeps its quiet HUD
+and sub line word for word, I explains the full ticket waits until
+Fogmere, and the title and prompts are untouched. Save codes stay
+TP14, R1 to R25 saves load unchanged. The parked French expansion
+was not merged; docs/LOCALISATION.md now audits the partial French
+that actually ships.
 
 ## One sign per station, BUILD R25
 
@@ -425,7 +454,7 @@ remap in the pause card and Guide page, per conductor.
 - Esc or P: pause and settings. V: tonight's sky
 - M: sound. Minus/equals: volume. H: hide HUD. F: gentler lightning
 - 0 or F9: photo moment, any key resumes
-- X: dismiss first night hints
+- X: dismiss first night hints. I: unfold or fold the full ticket
 
 The whole game plays from the keyboard alone, with a visible brass
 focus in every menu. Settings in the ledger and pause card, all
@@ -474,7 +503,7 @@ slot with validation and confirmed overwrite, the largest text
 heading crop fixed, Odette's request, and a final balance and
 content audit with Night Mail and summer full nights replayed.
 
-R25 is the station sign declutter round above. R24 is the first minute clarity round above. R23 is the one quiet title screen round above. R22 is the trailer, language and final polish round above. R21 is the second year and conductor house round above. R20 is the milestone consolidation and full audit round above.
+R26 is the one readable ticket round above. R25 is the station sign declutter round above. R24 is the first minute clarity round above. R23 is the one quiet title screen round above. R22 is the trailer, language and final polish round above. R21 is the second year and conductor house round above. R20 is the milestone consolidation and full audit round above.
 R19 is the town perks, train name and livery, and weekly challenge round above. R18 is the stationmasters, wardrobe and night recap round:
 five named townsfolk with reputation gated favours, cosmetic coat
 and cap colours, and a copyable, printable journal export, with the

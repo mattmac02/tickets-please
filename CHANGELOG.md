@@ -1,8 +1,50 @@
 # Tickets, Please, changelog
 
 One small night train, built in numbered rounds. Every round keeps
-older saves working: R1 to R24 saves load and migrate in place.
+older saves working: R1 to R25 saves load and migrate in place.
 Desktop only, fully 2D, side view, no external requests.
+
+## BUILD R26, one readable ticket
+
+- Coordinator inspection of the R25 veteran frame found the station
+  signs clear but the timetable ticket top left still a dense wall
+  of tiny text: forecast, weather front, town perk, night mail
+  tally, contract, tonight event and boarding list at 11.5px,
+  ticket bottom at 255px covering the sign top at 197px in the
+  Night Mail short of stores audit frame. At largest text R25
+  capped the forecast at 11.5px, against the largest text setting.
+- Hierarchy on the stub: station and clock 20px, next due 14.5px
+  with the due time in tabular bold, one forecast line at 13.5px
+  (hazard, about coal and water, red short of stores or speed cap
+  warning on the same line), route strip 12.5px, stub foot 12px
+  naming the fold key. Dawn keeps its one dawn line.
+- The rest folds into the full ticket behind I at 13px: weather
+  front, Ivo Lantern Forecast perk line, night mail tally, contract,
+  tonight event or grand tour, and the boarding list with new
+  faces, same words as before, nothing deleted. I folds it away;
+  the stub foot says which. I is reserved in key remapping, named
+  in the pause keys and the guide, explained on the title, and on
+  night one it explains the full ticket returns at Fogmere.
+- Largest text cap removed. Collapsed stub ends above the station
+  sign at standard and largest text, 1280x720 (bottom 150 and 175,
+  sign top 197) and largest 1024x640 (bottom 186, sign top 190).
+  Tradeoff: at 1024x640 largest text the ticket steps down part
+  way, forecast 15px and station 21px, still above standard size,
+  instead of the full 1.3 step. At 1280x720 largest is full size.
+  Expanded, the full ticket covers the sign while open, by design.
+- Audited all five stations, all four driving legs and dawn,
+  standard and largest, both desktop sizes, before and after pairs
+  plus expanded frames in screenshots/r26. Night one quiet HUD and
+  sub line unchanged, title and prompts untouched.
+- French expansion tranche from the parked partial was not merged.
+  docs/LOCALISATION.md now audits the shipped partial honestly:
+  87 English keys, 87 French keys, parity clean, core chrome only;
+  the earlier R23 tranche claims in that doc were not in the
+  shipped build and are corrected there.
+- Saves compatible: R1 to R25 saves load unchanged, save codes
+  stay TP14. A pre-R26 keybind that claimed I for a driving action
+  sanitises back to that action default, since I now unfolds the
+  ticket.
 
 ## BUILD R25, one sign per station
 
