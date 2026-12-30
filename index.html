@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets, Please, BUILD R23, a cozy 2D night train</title>
+<title>Tickets, Please, BUILD R24, a cozy 2D night train</title>
 <meta name="description" content="Tickets, Please is a fully 2D pixel cutaway night train game. Punch tickets, pour tea, mind the weather front, keep the timetable you chose, and bring everybody home by morning.">
 <meta name="theme-color" content="#141a33">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tickets, Please, BUILD R23">
+<meta property="og:title" content="Tickets, Please, BUILD R24">
 <meta property="og:description" content="One small night train, five stations, everybody home by morning. Cozy, Brisk or Night Mail timetables, a weather front moving across the valley, and tea for the carriage.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Tickets, Please, BUILD R23">
+<meta name="twitter:title" content="Tickets, Please, BUILD R24">
 <meta name="twitter:description" content="A fully 2D pixel cutaway night train. Punch tickets, pour tea, mind the front, keep your timetable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141a33'/%3E%3Crect x='3' y='12' width='22' height='10' fill='%23a06a34'/%3E%3Crect x='6' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='13' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Crect x='20' y='15' width='4' height='4' fill='%23ffb85c'/%3E%3Ccircle cx='9' cy='24' r='3' fill='%23c9973f'/%3E%3Ccircle cx='21' cy='24' r='3' fill='%23c9973f'/%3E%3Crect x='25' y='8' width='3' height='6' fill='%23f3e3bd'/%3E%3C/svg%3E">
 <style>
@@ -129,6 +129,40 @@
     background:#2b1d12; color:#f3e3bd; border-radius:4px; padding:1px 8px 2px; margin-right:7px;
     box-shadow:0 2px 0 #000;}
   #prompt.warn{border-color:var(--red); color:#7c211c;}
+
+  /* BUILD R24 first minute: one punched ticket prompt at a time.
+     Before R24 this tag had no base style at all and sat unstyled
+     behind the timetable while the contextual prompt, the controls
+     wall and a contract card all competed with it. Now the ticket
+     is the one prompt, and the rest of the HUD waits quietly. */
+  #onboard{position:absolute; left:50%; bottom:16px; z-index:7;
+    transform:translateX(-50%) rotate(-.6deg) scale(var(--hs,1));
+    transform-origin:bottom center; display:none;
+    flex-direction:column; align-items:center; gap:2px;
+    max-width:min(560px,72vw); text-align:center; pointer-events:none;
+    background:linear-gradient(165deg,var(--paper),var(--paper2));
+    border:2px solid #a97f3d; border-radius:4px; padding:8px 22px 6px;
+    font-size:calc(16.5px * var(--ts,1)); line-height:1.35;
+    box-shadow:0 6px 18px rgba(0,0,0,.6), inset 0 0 18px rgba(150,105,40,.3);}
+  #onboard:before{content:""; position:absolute; left:14px; top:5px; bottom:5px;
+    border-left:2px dashed rgba(120,85,35,.5);}
+  #onboard .key{display:inline-block; font-family:'Courier New',monospace;
+    font-weight:bold; background:#2b1d12; color:#f3e3bd; border-radius:4px;
+    padding:1px 8px 2px; margin:0 2px; box-shadow:0 2px 0 #000;}
+  #onboarddismiss{pointer-events:auto; cursor:pointer; background:none;
+    border:none; font-family:Georgia,serif; font-style:italic;
+    font-size:calc(11.5px * var(--ts,1)); color:#6d4d1d; padding:0 4px;}
+  #onboarddismiss:hover{color:var(--ink); text-decoration:underline;
+    text-underline-offset:3px;}
+  /* First night only, until the first arrival: the forecast wall,
+     route strip, word of mouth, controls wall and build stamp wait.
+     Nothing is deleted; the full ticket returns at Fogmere, and
+     veterans never see this class. */
+  body.first-night #hint, body.first-night #forecast,
+  body.first-night #routestrip, body.first-night #purse .rep,
+  body.first-night #purse .comfortnotes,
+  body.first-night #buildstamp{display:none !important;}
+  body.first-night.station-quiet #gauges{display:none !important;}
 
   #toast{position:absolute; left:50%; top:15%; transform:translateX(-50%) rotate(-1deg) scale(var(--hs,1)); transform-origin:top center;
     z-index:9; pointer-events:none; display:none; text-align:center; max-width:min(560px,92%);
@@ -295,7 +329,9 @@
   #grandbox .gtext{font-size:calc(13.5px * var(--ts,1)); line-height:1.5; margin:3px 0 8px; color:#5d4423;}
   #grandbox .gtext b{color:var(--ink);}
   #grandbox .pbtns{display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;}
-  @media (max-width:1100px){ #onboard{bottom:196px; max-width:60vw;} }
+  @media (max-width:1100px){ #onboard{bottom:14px; max-width:58vw;}
+    body.first-night #timetable .route,
+    body.first-night #timetable .sub{padding-right:54px;} }
 
   /* BUILD R10 conductor growth in the journal */
   #growthbox{margin-top:11px; border:2px solid #a97f3d; border-radius:6px;
@@ -709,7 +745,7 @@
   <div id="caption" role="status" aria-live="polite"></div>
   <div id="toast" role="status" aria-live="polite"><div class="big"></div><div class="small"></div></div>
 
-  <div class="hud" id="buildstamp">BUILD R23</div>
+  <div class="hud" id="buildstamp">BUILD R24</div>
   <div class="hud" id="hint"></div>
 
   <div id="dialogue" role="dialog" aria-label="Conversation">
@@ -733,7 +769,7 @@
       <button type="button" class="titlelink" id="titleledger">Ledger and cars (L)</button>
       <button type="button" class="titlelink" id="titlehowto">How to play</button>
     </div>
-    <div class="stamp">BUILD R23</div>
+    <div class="stamp">BUILD R24</div>
   </div>
 
   <div class="overlay" id="upgrade" role="dialog" aria-label="Ledger">
@@ -796,7 +832,7 @@
 <div id="printsummary" aria-hidden="true"></div>
 <script>
 'use strict';
-/* Tickets, Please, BUILD R23. Fully 2D, side view, canvas pixel art. */
+/* Tickets, Please, BUILD R24. Fully 2D, side view, canvas pixel art. */
 const W = 480, H = 270;
 const cv = document.getElementById('game');
 let ctx = cv.getContext('2d');
@@ -819,7 +855,7 @@ function dither(x,y,w,h,c,step){ ctx.fillStyle=c; for(let j=0;j<h;j+=step) for(l
    to English, a missing English key shows the key itself. */
 const STRINGS = {
  en:{
-  'meta.title':'Tickets, Please, BUILD R23, a cozy 2D night train',
+  'meta.title':'Tickets, Please, BUILD R24, a cozy 2D night train',
   'hud.comfort':'passenger comfort','hud.word':'word of mouth',
   'hud.stores':'engine stores','hud.coal':'coal','hud.water':'water',
   'hud.sand':'sand','hud.low':'LOW','hud.empty':'EMPTY',
@@ -854,7 +890,7 @@ const STRINGS = {
   'tab.wardrobe':'Wardrobe','tab.house':'House','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'The conductor journal: stamped milestones, keepsakes, and the second line when the valley calls you a legend.',
-  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R23.',
+  'ledger.choose.guide':'The conductor guide: controls, timetables, the weather front, comfort, and where the sounds came from. BUILD R24.',
   'ledger.choose.wardrobe':'Your train and the conductor wardrobe: name the train, paint its livery stripe, and dress the conductor. Cosmetic only, no stats, kept per conductor.',
   'ledger.choose.house':'The conductor house at Hearthcombe: cozy home upgrades shown on the named cottage in the dawn scene, plus one small rest bonus choice. Tab turns the ledger page.',
   'ledger.choose.shop':"Spend the night's takings. Cars, engine work and fittings appear on the train at once, labelled. Tab turns the ledger page.",
@@ -871,7 +907,7 @@ const STRINGS = {
   'toast.languageNow':'Language is now {v} ({note}), saved in the ledger'
  },
  fr:{
-  'meta.title':'Tickets, Please, BUILD R23, un petit train de nuit en 2D',
+  'meta.title':'Tickets, Please, BUILD R24, un petit train de nuit en 2D',
   'hud.comfort':'confort des voyageurs','hud.word':'bouche à oreille',
   'hud.stores':'réserves machine','hud.coal':'charbon','hud.water':'eau',
   'hud.sand':'sable','hud.low':'BAS','hud.empty':'VIDE',
@@ -906,7 +942,7 @@ const STRINGS = {
   'tab.wardrobe':'Garde-robe','tab.house':'Maison','tab.journal':'Journal',
   'tab.guide':'Guide',
   'ledger.choose.journal':'Le journal du contrôleur : jalons tamponnés, souvenirs, et la deuxième ligne quand la vallée vous dit légende.',
-  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R23.',
+  'ledger.choose.guide':'Le guide du contrôleur : commandes, horaires, front météo, confort, et provenance des sons. BUILD R24.',
   'ledger.choose.wardrobe':'Votre train et la garde-robe du contrôleur : nommez le train, peignez sa bande, habillez le contrôleur. Cosmétique seulement, sans stats, par contrôleur.',
   'ledger.choose.house':"La maison du contrôleur à Hearthcombe : améliorations douillettes montrées sur la chaumière nommée à l'aube, plus un petit choix de repos. Tab tourne la page du registre.",
   'ledger.choose.shop':'Dépensez la recette de la nuit. Voitures, machine et équipements apparaissent sur le train aussitôt, étiquetés. Tab tourne la page du registre.',
@@ -3630,7 +3666,8 @@ function newRun(){
       ? {active:true, stops:{}, ceremony:false, bonus:0} : null,
     onboard: (!save.onboard.done && save.runs===0)
       ? {walked:false, punched:false, tea:false, throttle:false, brake:false,
-         startX:0} : null
+         startX:0} : null,
+    firstQuiet: (!save.onboard.done && save.runs===0)
   };
   if(G.grandTour){
     /* the tour replaces the single town event: every town celebrates */
@@ -7477,14 +7514,23 @@ function interact(){
 
 function depart(){
   if(G.mode!=='station' || !G.boarded || G.dialogue) return;
-  if(G.station===0 && G.contract && !G.contract.decided){
+  /* R24 first minute: Enter means depart. The contract and town
+     event cards wait for later nights (still on C and G before the
+     bell for a first timer who goes looking), so the sequence stays
+     walk, punch, tea if you like, depart, throttle, brake, arrive. */
+  if(G.station===0 && G.contract && !G.contract.decided && !G.onboard){
     contractOffer(); return;   /* one decision before the bell */
   }
-  if(grandPending()){
+  if(grandPending() && !G.onboard){
     grandDecision(); return;   /* the tour gets its celebration */
   }
-  if(townEventPending()){
+  if(townEventPending() && !G.onboard){
     townEventDecision(); return;   /* the town gets its moment */
+  }
+  if(G.onboard){
+    /* tea and chat are kindnesses, never homework: leaving without
+       them settles those steps instead of stranding the hints */
+    G.onboard.walked = true; G.onboard.punched = true; G.onboard.tea = true;
   }
   if(mailPending()){
     mailDecision(); return;   /* the Night Mail gets its exchange */
@@ -7501,10 +7547,15 @@ function depart(){
   G.nurseCap=0; G.easeCap=0; G.pipeLeak=false; G.breakdown=null; G.skid=false;
   G.squallCap=0; G.squallBurn=false;
   AudioSys.bell();
-  toast('Departing '+STATIONS[G.station].name,
-    'next stop '+STATIONS[G.station+1].name+', due '+fmtClock(dueFor(G.station+1))+
-    ' on the '+timetable().name+' timetable, '+frontText()+
-    (comfortNotesText() && G.comfortNotes.some(n=>!n.fixed) ? '. '+comfortNotesText() : ''), 3.2);
+  if(G.firstQuiet)
+    toast('Departing '+STATIONS[G.station].name,
+      'next stop '+STATIONS[G.station+1].name+', due '+
+      fmtClock(dueFor(G.station+1)), 3.2);
+  else
+    toast('Departing '+STATIONS[G.station].name,
+      'next stop '+STATIONS[G.station+1].name+', due '+fmtClock(dueFor(G.station+1))+
+      ' on the '+timetable().name+' timetable, '+frontText()+
+      (comfortNotesText() && G.comfortNotes.some(n=>!n.fixed) ? '. '+comfortNotesText() : ''), 3.2);
 }
 function arrive(){
   G.speed = 0; G.notch = 0; G.station = G.leg+1;
@@ -7665,8 +7716,14 @@ function arrive(){
     const payoffWait = G.passengers.find(q=>payoffDue(q) && q.state==='seated');
     const held = G.passengers.filter(q=>payoffDue(q) && q.state==='seated').length;
     toast(st.name, G.lastTimeNote+'. ' +
-      (alighted+held)+' off, '+boarding+' on. Press T at the stores crane' +
+      (alighted+held)+' off, '+boarding+' on. ' +
+      (G.firstQuiet ? 'New passengers boarding'
+                    : 'Press T at the stores crane') +
       (payoffWait ? '. '+payoffWait.p.name+' wants a word before alighting' : ''), 3.6);
+    /* R24: the full ticket returns at the first arrival, while the
+       train is stopped and there is time to read it. If the hints
+       are still running, quiet holds until they finish or go away. */
+    if(G.firstQuiet && !G.onboard) G.firstQuiet = false;
   }
 }
 
@@ -8015,7 +8072,7 @@ function nightRecapText(){
     return save.lastRecapText;
   const endStation = STATIONS[routeEnd()].name;
   const lines = [];
-  lines.push('Tickets, Please, BUILD R23');
+  lines.push('Tickets, Please, BUILD R24');
   lines.push('Night recap: '+slotLabel(activeSlot,save)+
     ', night '+Math.max(1,save.runs)+', '+timetable().name+' timetable');
   lines.push('Route: Bramblewick to '+endStation+', '+
@@ -8160,7 +8217,7 @@ function renderRecapBox(){
   });
   $('recap-print').addEventListener('click', ()=>{
     const el2 = $('printsummary');
-    el2.innerHTML = '<h1>Tickets, Please, BUILD R23</h1>' +
+    el2.innerHTML = '<h1>Tickets, Please, BUILD R24</h1>' +
       '<div>'+escHtml(slotLabel(activeSlot,save))+
       ', the conductor journal summary.</div>' +
       '<h2>Night recap</h2><pre>'+escHtml(nightRecapText())+'</pre>' +
@@ -8239,7 +8296,7 @@ function renderGuidePage(){
     '<div>The music box plays a gentle original motif for tonight\'s season, winter, spring, summer or autumn, written for this game. It ducks under conversation, deeper under a stationmaster favour, follows <b>M</b> mute and the volume keys, and is captioned when a motif begins.</div>' +
     '<div>If the recorded beds cannot load, the synthesis mix carries the night alone. If browser saving is unavailable, as in a private window, the night still runs for this session and a save code from the journal keeps a conductor safe.</div>' +
     '<h3>Credits and sources</h3>' +
-    '<div>Tickets, Please, <b>BUILD R23</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
+    '<div>Tickets, Please, <b>BUILD R24</b>. All artwork is authored in code as 2D canvas pixel art for this game. No third party images, sprites or fonts.</div>' +
     '<div>Recorded sound beds are public domain and CC0 recordings from Wikimedia Commons, trimmed and looped: country night crickets, rain, rain and thunder, a Bremerhaven fog signal, hearth crackle, a tea pour, church bells, pass wind, a departing train bed and dawn birds. Full per file provenance, authors and licences are kept in <b>assets/SOURCES.md</b> with the game. Synthesis cues, rail clacks, punch, bell, coin and music box, are written for this game. No copyrighted music.</div>' +
     '<div>Desktop only. Progress saves in your browser; R1 to R22 saves load and migrate as conductor one, keeping their timetable.</div>' +
     '</div>';
@@ -9213,8 +9270,11 @@ function update(dt){
   if(G.contract && G.contract.accepted && !G.contract.settled)
     G.contract.minComfort = Math.min(G.contract.minComfort, G.comfort);
   /* the Bramblewick contract offer, once everyone is aboard */
+  /* R24: the contract card never ambushes a first timer before they
+     have walked the cars. It stays on C before the bell, and from
+     the second night it offers itself here exactly as before. */
   if(G.mode==='station' && G.station===0 && G.boarded && G.contract &&
-     !G.contract.decided && !G.contract.offered && !G.dialogue)
+     !G.contract.decided && !G.contract.offered && !G.dialogue && !G.onboard)
     contractOffer();
 
   /* conductor movement with collision: rear luggage, coal pile, car walls */
@@ -9604,25 +9664,71 @@ function forecastHTMLFresh(){
    throttle, brake. Dismissible with X or the button, never a wall
    of text, and never shown again once done or dismissed. */
 let onboardShown = '';
+function firstNightQuiet(){
+  return !!(G && G.firstQuiet && G.mode!=='title');
+}
 function onboardStep(){
   if(!G || !G.onboard || save.onboard.done) return null;
   const o = G.onboard;
+  const dirTo = x => x < G.conductor.x - 8 ? 'left'
+    : x > G.conductor.x + 8 ? 'right' : 'here';
+  const nearest = list => list.slice().sort((a,b) =>
+    Math.abs(a.x-G.conductor.x) - Math.abs(b.x-G.conductor.x))[0] || null;
   if(G.mode==='station' && !o.walked)
-    return {id:'walk', html:keySpan('walkLeft')+keySpan('walkRight')+' walk the cars to your passengers'};
-  if(G.mode==='station' && !o.punched)
-    return {id:'punch', html:'stand by a passenger and press '+keySpan('interact')+' to punch their ticket'};
-  if(G.mode==='station' && !o.tea)
-    return {id:'tea', html: G.conductor.carrying==='tea'
-      ? 'carry the tea back and press '+keySpan('interact')+' to serve it'
-      : 'tea time: fetch a cup from the tea car counter with '+keySpan('interact')};
+    return {id:'walk', html:keySpan('walkLeft')+' walk left to your '+
+      'passengers as they board'};
+  if(G.mode==='station' && !o.punched){
+    const p = nearest(G.passengers.filter(q=>q.state==='seated' && !q.checked));
+    if(!p) return {id:'boarding', html:'passengers are still '+
+      'boarding, give them a moment'};
+    return {id:'punch', html: dirTo(p.x)==='here'
+      ? 'press '+keySpan('interact')+' to punch the ticket for '+p.p.name
+      : 'stand by '+p.p.name+' ('+dirTo(p.x)+') and press '+
+        keySpan('interact')+' to punch their ticket'};
+  }
+  if(G.mode==='station' && !o.tea){
+    const p = nearest(G.passengers.filter(q=>q.state==='seated' &&
+      q.want==='tea' && !q.served && q.checked)) ||
+      nearest(G.passengers.filter(q=>q.state==='seated' &&
+      q.want==='tea' && !q.served));
+    if(p && !p.checked && G.conductor.carrying!=='tea')
+      return {id:'tea-punch', html:p.p.name+' would like tea: '+
+        (dirTo(p.x)==='here'
+          ? 'punch their ticket first with '+keySpan('interact')
+          : 'stand by them ('+dirTo(p.x)+') and punch their ticket '+
+            'first with '+keySpan('interact'))};
+    if(G.conductor.carrying==='tea' && p)
+      return {id:'tea-serve', html: dirTo(p.x)==='here'
+        ? 'press '+keySpan('interact')+' to serve '+p.p.name+' the tea'
+        : 'carry the tea '+dirTo(p.x)+' to '+p.p.name+' and press '+
+          keySpan('interact')+' to serve it'};
+    if(p && !G.conductor.carrying)
+      return {id:'tea', html:p.p.name+' would like tea, if you like: '+
+        'fetch a cup from the tea car counter ('+
+        dirTo(LAYOUT.teaCounter)+') with '+keySpan('interact')};
+    if(!G.boarded)
+      return {id:'boarding', html:'passengers are still boarding, '+
+        'give them a moment'};
+    return {id:'depart', html:'all aboard when you are ready: '+
+      keySpan('depart')+' departs for '+STATIONS[G.station+1].name};
+  }
+  if(G.mode==='station' && o.tea && !G.boarded)
+    return {id:'boarding', html:'passengers are still boarding, '+
+      'give them a moment'};
   if(G.mode==='station' && o.tea && G.boarded)
-    return {id:'depart', html:'all aboard when you are ready: '+keySpan('depart')+' departs, <span class="key">T</span> takes on stores first if you like'};
+    return {id:'depart', html:'all aboard when you are ready: '+
+      keySpan('depart')+' departs for '+STATIONS[G.station+1].name};
   if(G.mode==='running' && !o.throttle)
-    return {id:'throttle', html:keySpan('throttleUp')+' opens the throttle, '+keySpan('throttleDown')+' eases it back. Mind the curve signs'};
+    return {id:'throttle', html:'press '+keySpan('throttleUp')+
+      ' a couple of times to get rolling, '+keySpan('throttleDown')+
+      ' eases back. Mind the curve signs'};
   if(G.mode==='running' && o.throttle && !o.brake)
-    return {id:'brake', html:keySpan('brake')+' is the brake. Ease off before curves and the platform'};
+    return {id:'brake', html:'hold '+keySpan('brake')+' to brake. '+
+      'Ease off before curves and the platform'};
   if(o.walked && o.punched && o.tea && o.throttle && o.brake){
     save.onboard.done = true; persist(); G.onboard = null;
+    /* quiet HUD holds until the first arrival, then the full
+       ticket returns at a stopped train (see arrive) */
     toast('That is the whole job, conductor','walk, punch, pour, throttle, brake. The valley is yours', 3);
     return null;
   }
@@ -9630,6 +9736,13 @@ function onboardStep(){
 }
 function syncOnboard(){
   const el = $('onboard');
+  const wasQuiet = document.body.classList.contains('first-night');
+  document.body.classList.toggle('first-night', firstNightQuiet());
+  /* the timetable grows when quiet ends; a toast placed under the
+     short ticket must step down under the full one */
+  if(wasQuiet !== firstNightQuiet()) positionToast();
+  document.body.classList.toggle('station-quiet',
+    firstNightQuiet() && G.mode!=='running');
   const step = (paused || G.mode==='title' || G.dialogue ||
     $('upgrade').style.display==='flex') ? null : onboardStep();
   if(!step){
@@ -9645,8 +9758,9 @@ function syncOnboard(){
 function dismissOnboard(){
   if(save.onboard.done) return;
   save.onboard.done = true; persist();
-  if(G) G.onboard = null;
+  if(G){ G.onboard = null; G.firstQuiet = false; }
   onboardShown=''; $('onboard').style.display='none';
+  document.body.classList.remove('first-night','station-quiet');
   toast('Hints put away','the pause card keeps every key, conductor', 2);
 }
 function syncHUD(){
@@ -9660,8 +9774,11 @@ function syncHUD(){
     sub = STATIONS[G.station].weather+', everybody home';
   } else {
     route = STATIONS[G.station].name+' <i>station</i>';
-    sub = G.boarded ? 'all aboard, ready when you are. T for stores'
-      : 'passengers boarding, check their tickets';
+    sub = G.boarded
+      ? (G.firstQuiet ? 'all aboard, ready when you are'
+                      : 'all aboard, ready when you are. T for stores')
+      : (G.firstQuiet ? 'passengers boarding'
+                      : 'passengers boarding, check their tickets');
   }
   const clockTxt = fmtClock(G.clock);
   const due = G.mode==='running' ? dueFor(G.leg+1) : null;
@@ -9801,6 +9918,14 @@ function syncHUD(){
     else if(G.mode==='running' && G.notch===0 && G.speed<2)
       html = keySpan('throttleUp')+' open the throttle';
   }
+  /* R24 one prompt at a time: while a first night ticket hint is
+     showing, the contextual prompt waits, unless it is a warning,
+     in which case the warning takes the stage and the hint returns
+     after. Dialogue already silences both. */
+  if(html && G.onboard && !save.onboard.done && onboardStep()){
+    if(warn){ $('onboard').style.display='none'; onboardShown=''; }
+    else html = '';
+  }
   if(html!==promptState.html || warn!==promptState.warn){
     setPrompt(html,warn);
     const el = $('prompt');
@@ -9909,7 +10034,9 @@ function startRun(){
     document.body.classList.remove('title-mode');
     newRun();
     G.mode='station';
-    toast('Bramblewick', grandTourActive()
+    toast('Bramblewick', G.onboard
+      ? 'three stops tonight, everybody home by morning'
+      : grandTourActive()
       ? 'the Valley Grand Tour begins, every town is celebrating, tea car open'
       : G.townEvent.name+' at '+STATIONS[G.townEvent.station].name+
         ' tonight, tea car open', 3.4);
@@ -10432,7 +10559,7 @@ toTitle();
 let lastTs = performance.now(), fpsAcc=0, fpsN=0, fpsShown=60, worstFrame=0;
 let workMs=0, workN=0, workWorst=0, workWindow=0, workWindowN=0;
 window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.level(),
-  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R23',
+  fps:()=>fpsShown, worstFrame:()=>worstFrame, build:'R24',
   settings:()=>settingsLabels(), paused:()=>paused,
   title:()=>({begin:document.getElementById('beginlab').textContent,
     links:[...document.querySelectorAll('#title button')]
@@ -10566,6 +10693,7 @@ window.__game = {get G(){return G;}, save:()=>save, audioLevel:()=>AudioSys.leve
     step:(()=>{ const st=onboardStep(); return st?st.id:null; })(),
     flags:G&&G.onboard?Object.assign({},G.onboard):null,
     shown:$('onboard').style.display,
+    quiet:firstNightQuiet(),
     text:$('onboardtext').textContent}),
   balance:()=>({coins:G.coins, fares:G.fares, tips:G.tips,
     contractPay:G.contractPay||0, eventCoins:G.eventCoins||0,

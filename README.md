@@ -1,6 +1,6 @@
 # Tickets, Please
 
-BUILD R23. A fully 2D, side view, pixel art night train game. You are the
+BUILD R24. A fully 2D, side view, pixel art night train game. You are the
 conductor of one small train crossing the valley at night: punch tickets,
 pour tea, serve dinner, dim the sleeper lamps, mind the curves in fog,
 snow, aurora and rain, keep the timetable you chose, and spend the
@@ -11,7 +11,7 @@ Play it on GitHub Pages, open `index.html` in a browser, or take the
 offline copy in `dist/` (index, audio bundle, README, licence and
 sources, zip ready for itch.io, plays from a file on disk). No build
 step, no external requests. Desktop only, no touch controls. Progress
-saves in your browser; R1 to R22 saves load and migrate in place as
+saves in your browser; R1 to R23 saves load and migrate in place as
 conductor one, starting on the Cozy timetable.
 
 ## How a night runs
@@ -74,6 +74,30 @@ saves load unchanged, gaining the plain cottage.
 
 Store page copy and capsule composition notes are drafted in
 `docs/STORE.md`, in-game art only, nothing uploaded.
+
+## First minute clarity, BUILD R24
+
+R23 fixed the title. R24 extends that clarity into the first minute
+of play, title untouched. A fresh-eyes audit found the real problem:
+the first night hint tag had no base style at all and sat unstyled
+behind the timetable, while a contextual prompt, the full controls
+wall, a six line forecast ticket and an auto-opening contract card
+all competed before the player had walked a step. Now a first timer
+gets one punched ticket prompt at a time, in order, named and
+directional: walk left, punch a named ticket, tea for a named
+passenger if you like, depart, throttle, brake. The contextual
+prompt waits while a hint shows, unless it is a warning, which takes
+the stage and hands it back. The forecast wall, route strip, word of
+mouth, controls wall and build stamp wait quietly, gauges arrive
+with driving, and the full ticket returns at the first arrival while
+the train is stopped. The contract and town event cards no longer
+ambush night one before the bell; they stay on C and G for a first
+timer who goes looking, and offer themselves as before from night
+two, or at once if hints are dismissed with X. Tea and chat are
+kindnesses, never homework: departing without them settles those
+steps instead of stranding the hints. Nothing deleted, veterans see
+the full HUD from the first frame, save codes stay TP14 and R1 to
+R23 saves load unchanged.
 
 ## One quiet title screen, BUILD R23
 
@@ -426,7 +450,7 @@ slot with validation and confirmed overwrite, the largest text
 heading crop fixed, Odette's request, and a final balance and
 content audit with Night Mail and summer full nights replayed.
 
-R23 is the one quiet title screen round above. R22 is the trailer, language and final polish round above. R21 is the second year and conductor house round above. R20 is the milestone consolidation and full audit round above.
+R24 is the first minute clarity round above. R23 is the one quiet title screen round above. R22 is the trailer, language and final polish round above. R21 is the second year and conductor house round above. R20 is the milestone consolidation and full audit round above.
 R19 is the town perks, train name and livery, and weekly challenge round above. R18 is the stationmasters, wardrobe and night recap round:
 five named townsfolk with reputation gated favours, cosmetic coat
 and cap colours, and a copyable, printable journal export, with the

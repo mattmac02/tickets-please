@@ -62,12 +62,12 @@ Agreed Dec 29, 2026. Matt directed: use all skills, context, and notes gathered 
 ## Update Dec 29, 2026 4:36pm Toronto
 - Matt: skip mobile/touch entirely, desktop is the platform. R7 is desktop accessibility, performance hardening, polish, bug hunt, then weakest verified area. Report per round, do not hold milestones.
 
-## Status, BUILD R23
+## Status, BUILD R24
 
 The brief above is the original Dec 29, 2026 agreement, kept as
 written. Where the game stands now:
 
-- Built and verified locally through R23: the full core loop
+- Built and verified locally through R24: the full core loop
   (depart, drive against curve signs and the chosen timetable,
   board, walk the cutaway, punch, pour, serve, dim, decide, earn,
   upgrade with labelled cars and fittings, dawn ledger, save and
@@ -77,6 +77,18 @@ written. Where the game stands now:
   profiles, the twelve night calendar, photo moments, night seed
   and save codes, seasonal music box motifs, and resilience for
   blocked audio, storage and WebAudio.
+- R24 first minute clarity: title untouched. The first night hint
+  tag, previously unstyled behind the timetable, is now one punched
+  ticket prompt at a time (walk, punch, optional tea, depart,
+  throttle, brake, named and directional); the contextual prompt
+  waits behind it except for warnings; forecast, route strip, word
+  of mouth, controls wall and gauges wait until driving or the
+  first arrival; contract and town event cards defer on night one
+  (C and G still open them) and return from night two. Full night
+  regression fresh Cozy to dawn plus Continue reload closes the R23
+  unverified full night. Trailer audio verified in docs/TRAILER.md,
+  French expansion parked. Save codes stay TP14, R1 to R23 saves
+  load unchanged.
 - R23 one quiet title screen: Matt called the deployed R22
   starting screen incredibly confusing and overwhelming, so this
   round is the title fix only on the R22 base. First screen shows
@@ -156,7 +168,7 @@ written. Where the game stands now:
   finalised.
 - Hard rules held every round: fully 2D side view pixel cutaway,
   no 3D, no Blender, no emojis, no em dashes, decisions over
-  chores, desktop only, save compatibility R1 to R21, no external
+  chores, desktop only, save compatibility R1 to R23, no external
   requests, authored art with CC0 and public domain recorded beds
   only (see `assets/SOURCES.md`).
 - Still open, honestly: Matt's laptop frame rate and look govern

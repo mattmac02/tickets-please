@@ -1,8 +1,35 @@
 # Tickets, Please, changelog
 
 One small night train, built in numbered rounds. Every round keeps
-older saves working: R1 to R22 saves load and migrate in place.
+older saves working: R1 to R23 saves load and migrate in place.
 Desktop only, fully 2D, side view, no external requests.
+
+## BUILD R24, first minute clarity
+
+- Title untouched from R23. The audit after Begin found the first
+  night hint tag had no base style and hid unstyled behind the
+  timetable, while the contextual prompt duplicated it, the controls
+  wall and six line forecast ticket crowded the frame, and the
+  contract card auto-opened and blocked walking before the player
+  had punched a ticket.
+- One prompt at a time: the hint is now a punched paper ticket at
+  the foot of the screen, steps named and directional (walk left,
+  punch a named ticket, optional tea for a named passenger, depart,
+  throttle, hold brake), with a boarding wait step so no moment is
+  promptless. The contextual prompt waits behind a hint; warnings
+  (curve, skid, platform) take the stage and hand it back.
+- Quiet first HUD: forecast, route strip, word of mouth, controls
+  wall and build stamp wait until the first arrival; gauges appear
+  when driving starts; the full ticket returns at Fogmere while the
+  train is stopped. Start, depart and arrival toasts say one thing
+  each on night one.
+- Contract and town event cards defer on night one (still on C and
+  G before the bell), and return exactly as before from night two or
+  after X dismissal. Departing without punch or tea settles those
+  steps; tea and chat stay optional. Veterans unchanged.
+- Saves compatible: R1 to R23 saves load unchanged, save codes stay
+  TP14. Trailer audio file verified and documented in
+  `docs/TRAILER.md`; French expansion stays parked, not merged.
 
 ## BUILD R23, one quiet title screen
 
